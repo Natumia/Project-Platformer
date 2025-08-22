@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3 uid="uid://cr1qcenavddp1"]
+
+[ext_resource type="PackedScene" uid="uid://cvkjk6ousekyg" path="res://assets/actors/player/player.tscn" id="1_30j8x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fptf5"]
+size = Vector2(256, 16)
+
+[node name="DebugWorld" type="Node2D"]
+
+[node name="Platform" type="StaticBody2D" parent="."]
+position = Vector2(160, 112)
+metadata/_edit_group_ = true
+
+[node name="Polygon2D" type="Polygon2D" parent="Platform"]
+color = Color(0.443973, 0.302617, 0, 1)
+polygon = PackedVector2Array(-128, -8, -128, 8, 128, 8, 128, -8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform"]
+visible = false
+shape = SubResource("RectangleShape2D_fptf5")
+
+[node name="Player" parent="." instance=ExtResource("1_30j8x")]
+position = Vector2(200, 88)
