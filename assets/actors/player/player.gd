@@ -53,3 +53,15 @@ func apply_gravity() -> void:
 func _on_timer_timeout() -> void:
 	if not is_on_floor():
 		can_jump = false
+
+
+func _on_hurt_box_area_entered(area: Area2D) -> void:
+	var direction_to_area = global_position.direction_to(area.get_global_position())
+	if direction_to_area.x >= 0.0:
+		velocity = Vector2(-600, -200)
+	else:
+		velocity = Vector2(600, -200)
+
+
+func _on_health_health_empty() -> void:
+	queue_free()
