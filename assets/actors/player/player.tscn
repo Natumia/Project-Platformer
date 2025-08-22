@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bbxy11jutk7r5" path="res://assets/actors/player/player.gd" id="1_lqw6a"]
 [ext_resource type="Texture2D" uid="uid://cswtgkl0f3h70" path="res://assets/tilemap-characters_packed.png" id="1_tth6j"]
 [ext_resource type="Script" uid="uid://cmksgs8dlx7rq" path="res://system/components/health.gd" id="2_dbetb"]
-[ext_resource type="Script" uid="uid://dmqg3j7xpe8mh" path="res://system/hurt_box.gd" id="3_qrqt7"]
+[ext_resource type="Script" uid="uid://dmqg3j7xpe8mh" path="res://system/classes/hurt_box.gd" id="3_qrqt7"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_lqw6a"]
 radius = 7.0
