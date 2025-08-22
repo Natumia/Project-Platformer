@@ -62,3 +62,7 @@ func _on_hurt_box_area_entered(area: Area2D) -> void:
 		velocity = Vector2(-600, -200)
 	else:
 		velocity = Vector2(600, -200)
+
+
+func _on_health_health_empty() -> void:
+	queue_free()
