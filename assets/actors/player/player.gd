@@ -13,8 +13,7 @@ var can_jump: bool = false
 
 
 func _physics_process(_delta: float) -> void:
-	var input_vector = Input.get_vector("game_left", "game_right", "game_up", "game_down")
-	
+	var input_vector = Input.get_vector("game_left", "game_right", "game_down", "game_up")
 	velocity.x = lerp(velocity.x, input_vector.x * MAX_SPEED, 0.2)
 	
 	if abs(velocity.x) < 1.0:
