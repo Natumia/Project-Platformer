@@ -1,9 +1,11 @@
 extends CharacterBody2D
 
-@onready var sprite_2d: Sprite2D = $Sprite2D
+@onready var hit_box: HitBox = $HitBox
 
-@onready var coyote_timer: Timer = $CoyoteTimer
 @onready var jump_buffer_ray: RayCast2D = $JumpBufferRay
+@onready var coyote_timer: Timer = $CoyoteTimer
+
+@onready var sprite_2d: Sprite2D = $Sprite2D
 
 const GRAVITY: float = 200.0
 const MAX_SPEED: float = 100.0
@@ -18,6 +20,11 @@ func _physics_process(_delta: float) -> void:
 	
 	if abs(velocity.x) < 1.0:
 		velocity.x = 0.0
+	
+	if velocity.y < 0:
+		hit_box.set_monitorable(true)
+	else:
+		hit_box.set_monitorable(false)
 	
 	apply_sprite_flip()
 	

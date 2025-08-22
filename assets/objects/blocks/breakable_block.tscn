@@ -1,0 +1,38 @@
+[gd_scene load_steps=6 format=3 uid="uid://drwhu2lwxmc6b"]
+
+[ext_resource type="Texture2D" uid="uid://bl3ncjelml6kr" path="res://scenes/tile-map/tilemap_packed.png" id="1_h7gkj"]
+[ext_resource type="Script" uid="uid://dmqg3j7xpe8mh" path="res://system/classes/hurt_box.gd" id="2_mmty1"]
+[ext_resource type="Script" uid="uid://ca7voo6ig3jpa" path="res://system/components/destructible.gd" id="3_tnjfm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mmty1"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tnjfm"]
+size = Vector2(16, 1)
+
+[node name="Block" type="StaticBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_h7gkj")
+region_enabled = true
+region_rect = Rect2(108, 0, 18, 18)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_mmty1")
+
+[node name="HurtBox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("2_mmty1")
+metadata/_custom_type_script = "uid://dmqg3j7xpe8mh"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox"]
+position = Vector2(0, 8.5)
+shape = SubResource("RectangleShape2D_tnjfm")
+debug_color = Color(0.997109, 0, 0.173073, 0.42)
+
+[node name="Destructible" type="Node" parent="." node_paths=PackedStringArray("parent_node", "hurt_box")]
+script = ExtResource("3_tnjfm")
+parent_node = NodePath("..")
+hurt_box = NodePath("../HurtBox")
+metadata/_custom_type_script = "uid://ca7voo6ig3jpa"
