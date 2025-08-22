@@ -7,6 +7,7 @@ extends CharacterBody2D
 
 const GRAVITY: float = 200.0
 const MAX_SPEED: float = 100.0
+const JUMP_FORCE: float = 360.0
 
 var can_jump: bool = false
 
@@ -25,7 +26,7 @@ func _physics_process(_delta: float) -> void:
 	
 	if Input.is_action_just_pressed("game_jump") and can_jump:
 		can_jump = false
-		velocity.y = -GRAVITY * 1.3
+		velocity.y = -JUMP_FORCE
 	
 	move_and_slide()
 
