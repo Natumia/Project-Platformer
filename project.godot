@@ -26,7 +26,8 @@ window/stretch/mode="viewport"
 
 folder_colors={
 "res://assets/": "teal",
-"res://scenes/": "blue"
+"res://scenes/": "blue",
+"res://system/": "yellow"
 }
 
 [input]

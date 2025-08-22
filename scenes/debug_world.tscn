@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=4 uid="uid://cr1qcenavddp1"]
+[gd_scene load_steps=5 format=4 uid="uid://cr1qcenavddp1"]
 
 [ext_resource type="PackedScene" uid="uid://cvkjk6ousekyg" path="res://assets/actors/player/player.tscn" id="1_30j8x"]
 [ext_resource type="TileSet" uid="uid://ctynewv737o6p" path="res://scenes/tile-map/default.tres" id="2_offal"]
 [ext_resource type="Texture2D" uid="uid://dso0kt8kbagfl" path="res://scenes/tile-map/tilemap-backgrounds_packed.png" id="3_40013"]
+[ext_resource type="PackedScene" uid="uid://bq5gxrcicqssd" path="res://assets/enemies/spike/spike.tscn" id="4_hxayq"]
 
 [node name="DebugWorld" type="Node2D"]
 
@@ -30,3 +31,12 @@ position = Vector2(200, 88)
 [node name="Camera2D" type="Camera2D" parent="Player"]
 limit_bottom = 160
 position_smoothing_speed = 1.0
+
+[node name="Spike" parent="." instance=ExtResource("4_hxayq")]
+position = Vector2(107, 90)
+
+[node name="Spike2" parent="." instance=ExtResource("4_hxayq")]
+position = Vector2(91, 90)
+
+[node name="Spike3" parent="." instance=ExtResource("4_hxayq")]
+position = Vector2(123, 90)
