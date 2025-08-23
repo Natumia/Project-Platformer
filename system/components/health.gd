@@ -20,7 +20,7 @@ signal health_full
 		
 		current_health = clamp(current_health, 0.0, max_health)
 		health_changed.emit(current_health)
-		print("Health Remaining: ", current_health) # TEST
+		print_rich("[color=green]Health Remaining: [/color]", current_health)
 
 
 func _ready() -> void:

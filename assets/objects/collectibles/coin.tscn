@@ -1,8 +1,9 @@
-[gd_scene load_steps=8 format=3 uid="uid://imxf341qm6g5"]
+[gd_scene load_steps=9 format=3 uid="uid://imxf341qm6g5"]
 
 [ext_resource type="Script" uid="uid://d5bslsaa1efp" path="res://assets/objects/collectibles/collectible.gd" id="1_jxukj"]
 [ext_resource type="Texture2D" uid="uid://bl3ncjelml6kr" path="res://scenes/tile-map/tilemap_packed.png" id="2_3j7nu"]
 [ext_resource type="Script" uid="uid://ca7voo6ig3jpa" path="res://system/components/destructible.gd" id="3_3j7nu"]
+[ext_resource type="Script" uid="uid://bf2f64u34exn7" path="res://system/components/score.gd" id="4_b15p2"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_b15p2"]
 radius = 6.0
@@ -49,6 +50,7 @@ _data = {
 [node name="Coin" type="Area2D"]
 collision_mask = 0
 script = ExtResource("1_jxukj")
+metadata/_custom_type_script = "uid://d5bslsaa1efp"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_b15p2")
@@ -69,3 +71,9 @@ region_rect = Rect2(198, 126, 36, 18)
 script = ExtResource("3_3j7nu")
 parent_node = NodePath("..")
 metadata/_custom_type_script = "uid://ca7voo6ig3jpa"
+
+[node name="Score" type="Node" parent="." node_paths=PackedStringArray("destructible")]
+script = ExtResource("4_b15p2")
+destructible = NodePath("../Destructible")
+score_gained = 100.0
+metadata/_custom_type_script = "uid://bf2f64u34exn7"

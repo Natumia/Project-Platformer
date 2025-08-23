@@ -6,7 +6,7 @@ signal score_changed
 static var current_score: float = 0.0:
 	set(input):
 		current_score = input
-		print("Score changed to: ", current_score)
+		print_rich("[color=yellow]Current Score: [/color]", current_score)
 
 @export var destructible: Destructible
 

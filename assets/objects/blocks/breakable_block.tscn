@@ -1,8 +1,9 @@
-[gd_scene load_steps=6 format=3 uid="uid://drwhu2lwxmc6b"]
+[gd_scene load_steps=7 format=3 uid="uid://drwhu2lwxmc6b"]
 
 [ext_resource type="Texture2D" uid="uid://bl3ncjelml6kr" path="res://scenes/tile-map/tilemap_packed.png" id="1_h7gkj"]
 [ext_resource type="Script" uid="uid://dmqg3j7xpe8mh" path="res://system/classes/hurt_box.gd" id="2_mmty1"]
 [ext_resource type="Script" uid="uid://ca7voo6ig3jpa" path="res://system/components/destructible.gd" id="3_tnjfm"]
+[ext_resource type="Script" uid="uid://bf2f64u34exn7" path="res://system/components/score.gd" id="4_70yqx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mmty1"]
 size = Vector2(16, 16)
@@ -36,3 +37,8 @@ script = ExtResource("3_tnjfm")
 parent_node = NodePath("..")
 hurt_box = NodePath("../HurtBox")
 metadata/_custom_type_script = "uid://ca7voo6ig3jpa"
+
+[node name="Score" type="Node" parent="." node_paths=PackedStringArray("destructible")]
+script = ExtResource("4_70yqx")
+destructible = NodePath("../Destructible")
+metadata/_custom_type_script = "uid://bf2f64u34exn7"
