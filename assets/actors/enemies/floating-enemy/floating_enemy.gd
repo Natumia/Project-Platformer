@@ -1,6 +1,6 @@
 extends HitBox
 
-@export var speed: float = 100.0
+@export var speed: float = 37.0
 
 var start_position: Vector2
 var patrol_points: Array[Marker2D] = []

@@ -73,26 +73,7 @@ position = Vector2(351, 0)
 position = Vector2(63, 0)
 
 [node name="FloatingEnemy" parent="." instance=ExtResource("8_t4mmd")]
-position = Vector2(252, 135)
-speed = 37.0
+position = Vector2(270, 126)
 
-[node name="FloatingEnemy2" parent="." instance=ExtResource("8_t4mmd")]
-position = Vector2(279, 135)
-speed = 37.0
-
-[node name="FloatingEnemy3" parent="." instance=ExtResource("8_t4mmd")]
-position = Vector2(306, 135)
-speed = 37.0
-
-[node name="FloatingEnemy4" parent="." instance=ExtResource("8_t4mmd")]
-position = Vector2(180, 18)
-speed = 37.0
-
-[node name="Marker2D" type="Marker2D" parent="FloatingEnemy4"]
-position = Vector2(108, 0)
-
-[node name="Marker2D2" type="Marker2D" parent="FloatingEnemy4"]
-position = Vector2(108, 27)
-
-[node name="Marker2D3" type="Marker2D" parent="FloatingEnemy4"]
-position = Vector2(0, 27)
+[node name="Marker2D" type="Marker2D" parent="FloatingEnemy"]
+position = Vector2(0, -72)

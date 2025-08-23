@@ -14,7 +14,6 @@ shape = SubResource("CircleShape2D_6ascj")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(0, 1.90735e-06)
-scale = Vector2(1, 1)
 texture = ExtResource("2_6bn8d")
 region_enabled = true
 region_rect = Rect2(192, 0, 24, 24)
