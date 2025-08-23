@@ -31,4 +31,5 @@ func _ready() -> void:
 
 
 func reduce_health(hit_box) -> void:
-	current_health -= hit_box.damage
+	if "damage" in hit_box:
+		current_health -= hit_box.damage

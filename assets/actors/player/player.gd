@@ -63,6 +63,9 @@ func _on_timer_timeout() -> void:
 
 
 func _on_hurt_box_area_entered(area: Area2D) -> void:
+	if area is Collectible:
+		area.collect()
+		return
 	var direction_to_area = global_position.direction_to(area.get_global_position())
 	if direction_to_area.x >= 0.0:
 		velocity = Vector2(-600, -200)
