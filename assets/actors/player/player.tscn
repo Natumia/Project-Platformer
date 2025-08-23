@@ -16,12 +16,13 @@ size = Vector2(16, 19)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tydld"]
 size = Vector2(10, 1)
 
-[node name="Player" type="CharacterBody2D"]
+[node name="Player" type="CharacterBody2D" groups=["Player"]]
 script = ExtResource("1_lqw6a")
 
 [node name="Health" type="Node" parent="." node_paths=PackedStringArray("hurt_box")]
 script = ExtResource("2_dbetb")
 hurt_box = NodePath("../HurtBox")
+max_health = 7.0
 metadata/_custom_type_script = "uid://cmksgs8dlx7rq"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]

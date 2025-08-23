@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 TouchButtons="*res://system/touch_compatibility/touch_buttons.tscn"
+UserInterface="*res://system/user_interface.tscn"
 
 [display]
 
