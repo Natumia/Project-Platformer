@@ -5,16 +5,17 @@
 [ext_resource type="Script" uid="uid://d21ton4ha5n8m" path="res://system/classes/hit_box.gd" id="2_n4hxe"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n4hxe"]
-size = Vector2(10, 11)
+size = Vector2(8.00003, 9.00001)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_j3jqh"]
 size = Vector2(15, 12)
 
 [node name="PacingEnemy" type="CharacterBody2D"]
 script = ExtResource("1_j3jqh")
+direction_axis = -1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0.499987, 4)
+position = Vector2(0.499972, 4.99999)
 rotation = -1.57079
 shape = SubResource("RectangleShape2D_n4hxe")
 
@@ -27,12 +28,16 @@ position = Vector2(0.5, 3)
 shape = SubResource("RectangleShape2D_j3jqh")
 debug_color = Color(0.909255, 0.298608, 0, 0.42)
 
+[node name="RayCast2D" type="RayCast2D" parent="."]
+target_position = Vector2(-7, 0)
+collision_mask = 5
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(0.5, 2.5)
+scale = Vector2(0.75, 0.65)
+
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("1_n2jkq")
 hframes = 3
 region_enabled = true
 region_rect = Rect2(0, 54, 72, 18)
-
-[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="."]
-position = Vector2(0.5, 2.5)
-scale = Vector2(0.75, 0.65)
