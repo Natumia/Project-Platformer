@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=4 uid="uid://cr1qcenavddp1"]
+[gd_scene load_steps=9 format=4 uid="uid://cr1qcenavddp1"]
 
 [ext_resource type="PackedScene" uid="uid://cvkjk6ousekyg" path="res://assets/actors/player/player.tscn" id="1_30j8x"]
 [ext_resource type="TileSet" uid="uid://ctynewv737o6p" path="res://scenes/tile-map/default.tres" id="2_offal"]
@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://drwhu2lwxmc6b" path="res://assets/objects/blocks/breakable_block.tscn" id="5_s022s"]
 [ext_resource type="PackedScene" uid="uid://imxf341qm6g5" path="res://assets/objects/collectibles/coin.tscn" id="6_pvckr"]
 [ext_resource type="PackedScene" uid="uid://drgpbiagkdx1q" path="res://assets/objects/collectibles/diamond.tscn" id="7_r3mtp"]
+[ext_resource type="PackedScene" uid="uid://bghkhj5er6c7q" path="res://assets/actors/enemies/floating-enemy/floating_enemy.tscn" id="8_t4mmd"]
 
 [node name="DebugWorld" type="Node2D"]
 
@@ -57,7 +58,7 @@ position = Vector2(378, 45)
 position = Vector2(342, 45)
 
 [node name="Coin" parent="." instance=ExtResource("6_pvckr")]
-position = Vector2(180, 54)
+position = Vector2(216, 63)
 
 [node name="Coin2" parent="." instance=ExtResource("6_pvckr")]
 position = Vector2(315, 63)
@@ -70,3 +71,28 @@ position = Vector2(351, 0)
 
 [node name="Coin5" parent="." instance=ExtResource("7_r3mtp")]
 position = Vector2(63, 0)
+
+[node name="FloatingEnemy" parent="." instance=ExtResource("8_t4mmd")]
+position = Vector2(252, 135)
+speed = 37.0
+
+[node name="FloatingEnemy2" parent="." instance=ExtResource("8_t4mmd")]
+position = Vector2(279, 135)
+speed = 37.0
+
+[node name="FloatingEnemy3" parent="." instance=ExtResource("8_t4mmd")]
+position = Vector2(306, 135)
+speed = 37.0
+
+[node name="FloatingEnemy4" parent="." instance=ExtResource("8_t4mmd")]
+position = Vector2(180, 18)
+speed = 37.0
+
+[node name="Marker2D" type="Marker2D" parent="FloatingEnemy4"]
+position = Vector2(108, 0)
+
+[node name="Marker2D2" type="Marker2D" parent="FloatingEnemy4"]
+position = Vector2(108, 27)
+
+[node name="Marker2D3" type="Marker2D" parent="FloatingEnemy4"]
+position = Vector2(0, 27)
