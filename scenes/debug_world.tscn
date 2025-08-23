@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=4 uid="uid://cr1qcenavddp1"]
+[gd_scene load_steps=10 format=4 uid="uid://cr1qcenavddp1"]
 
 [ext_resource type="PackedScene" uid="uid://cvkjk6ousekyg" path="res://assets/actors/player/player.tscn" id="1_30j8x"]
 [ext_resource type="TileSet" uid="uid://ctynewv737o6p" path="res://scenes/tile-map/default.tres" id="2_offal"]
@@ -7,6 +7,14 @@
 [ext_resource type="PackedScene" uid="uid://drwhu2lwxmc6b" path="res://assets/objects/blocks/breakable_block.tscn" id="5_s022s"]
 [ext_resource type="PackedScene" uid="uid://imxf341qm6g5" path="res://assets/objects/collectibles/coin.tscn" id="6_pvckr"]
 [ext_resource type="PackedScene" uid="uid://drgpbiagkdx1q" path="res://assets/objects/collectibles/diamond.tscn" id="7_r3mtp"]
+
+[sub_resource type="Animation" id="Animation_r3mtp"]
+resource_name = "new_animation"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_t4mmd"]
+_data = {
+&"new_animation": SubResource("Animation_r3mtp")
+}
 
 [node name="DebugWorld" type="Node2D"]
 
@@ -70,3 +78,8 @@ position = Vector2(351, 0)
 
 [node name="Coin5" parent="." instance=ExtResource("7_r3mtp")]
 position = Vector2(63, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_t4mmd")
+}

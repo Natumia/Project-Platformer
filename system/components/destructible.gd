@@ -6,8 +6,6 @@ signal destroying_object
 @export var parent_node: Node2D
 @export var hurt_box: HurtBox
 
-@export var debris_scene: PackedScene
-
 
 func _ready() -> void:
 	if hurt_box:
