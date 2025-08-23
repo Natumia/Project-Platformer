@@ -14,7 +14,7 @@ func _ready() -> void:
 		hurt_box.connect("area_entered", destroy_asset)
 
 
-func destroy_asset(_hit_box) -> void:
+func destroy_asset(_hit_box = null) -> void:
 	destroying_object.emit()
 	
 	if parent_node == null:
