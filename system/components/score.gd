@@ -1,0 +1,23 @@
+extends Node
+class_name Score
+
+signal score_changed
+
+static var current_score: float = 0.0:
+	set(input):
+		current_score = input
+		print("Score changed to: ", current_score)
+
+@export var destructible: Destructible
+
+@export var score_gained: float = 20.0
+
+
+func _ready() -> void:
+	if destructible:
+		destructible.destroying_object.connect(gain_score)
+
+
+func gain_score() -> void:
+	current_score += score_gained
+	score_changed.emit()
