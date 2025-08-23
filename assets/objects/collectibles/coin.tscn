@@ -77,3 +77,7 @@ script = ExtResource("4_b15p2")
 destructible = NodePath("../Destructible")
 score_gained = 100.0
 metadata/_custom_type_script = "uid://bf2f64u34exn7"
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(4.76837e-07, 4.76837e-07)
+scale = Vector2(0.6, 0.6)
