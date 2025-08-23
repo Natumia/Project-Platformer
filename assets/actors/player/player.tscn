@@ -1,9 +1,10 @@
-[gd_scene load_steps=7 format=3 uid="uid://cvkjk6ousekyg"]
+[gd_scene load_steps=9 format=3 uid="uid://cvkjk6ousekyg"]
 
 [ext_resource type="Script" uid="uid://bbxy11jutk7r5" path="res://assets/actors/player/player.gd" id="1_lqw6a"]
 [ext_resource type="Texture2D" uid="uid://cswtgkl0f3h70" path="res://assets/tilemap-characters_packed.png" id="1_tth6j"]
 [ext_resource type="Script" uid="uid://cmksgs8dlx7rq" path="res://system/components/health.gd" id="2_dbetb"]
 [ext_resource type="Script" uid="uid://dmqg3j7xpe8mh" path="res://system/classes/hurt_box.gd" id="3_qrqt7"]
+[ext_resource type="Script" uid="uid://d21ton4ha5n8m" path="res://system/classes/hit_box.gd" id="4_hkvwg"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_lqw6a"]
 radius = 7.0
@@ -11,6 +12,9 @@ height = 20.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dbetb"]
 size = Vector2(16, 19)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tydld"]
+size = Vector2(10, 1)
 
 [node name="Player" type="CharacterBody2D"]
 script = ExtResource("1_lqw6a")
@@ -26,6 +30,7 @@ shape = SubResource("CapsuleShape2D_lqw6a")
 
 [node name="HurtBox" type="Area2D" parent="."]
 collision_layer = 0
+collision_mask = 5
 script = ExtResource("3_qrqt7")
 metadata/_custom_type_script = "uid://dmqg3j7xpe8mh"
 
@@ -33,6 +38,17 @@ metadata/_custom_type_script = "uid://dmqg3j7xpe8mh"
 position = Vector2(0, 2.5)
 shape = SubResource("RectangleShape2D_dbetb")
 debug_color = Color(0.996498, 0, 0.18553, 0.42)
+
+[node name="HitBox" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 0
+monitorable = false
+script = ExtResource("4_hkvwg")
+metadata/_custom_type_script = "uid://d21ton4ha5n8m"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
+position = Vector2(0, -7.5)
+shape = SubResource("RectangleShape2D_tydld")
 
 [node name="JumpBufferRay" type="RayCast2D" parent="."]
 target_position = Vector2(0, 16)
