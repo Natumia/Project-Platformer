@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://d21ton4ha5n8m" path="res://system/classes/hit_box.gd" id="1_jasd5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3tuad"]
-size = Vector2(16, 8)
+size = Vector2(14, 7)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jasd5"]
 size = Vector2(18, 9)
@@ -12,7 +12,7 @@ size = Vector2(18, 9)
 [node name="Spike" type="StaticBody2D"]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, 5)
+position = Vector2(0, 5.5)
 shape = SubResource("RectangleShape2D_3tuad")
 
 [node name="HitBox" type="Area2D" parent="."]
