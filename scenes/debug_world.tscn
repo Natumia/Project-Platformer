@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=4 uid="uid://cr1qcenavddp1"]
+[gd_scene load_steps=11 format=4 uid="uid://cr1qcenavddp1"]
 
 [ext_resource type="PackedScene" uid="uid://cvkjk6ousekyg" path="res://assets/actors/player/player.tscn" id="1_30j8x"]
 [ext_resource type="TileSet" uid="uid://ctynewv737o6p" path="res://scenes/tile-map/default.tres" id="2_offal"]
@@ -9,8 +9,14 @@
 [ext_resource type="PackedScene" uid="uid://drgpbiagkdx1q" path="res://assets/objects/collectibles/diamond.tscn" id="7_r3mtp"]
 [ext_resource type="PackedScene" uid="uid://bghkhj5er6c7q" path="res://assets/actors/enemies/floating-enemy/floating_enemy.tscn" id="8_t4mmd"]
 [ext_resource type="PackedScene" uid="uid://da1vewukfedg8" path="res://assets/actors/enemies/pacing-enemy/pacing-enemy.tscn" id="9_kn4n7"]
+[ext_resource type="PackedScene" uid="uid://b65h40pdar313" path="res://assets/actors/enemies/jumping_enemy/jumping_enemy.tscn" id="10_domb4"]
 
 [node name="DebugWorld" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(63, 72)
+limit_bottom = 160
+position_smoothing_speed = 1.0
 
 [node name="Parallax2D" type="Parallax2D" parent="."]
 repeat_size = Vector2(96, 0)
@@ -31,20 +37,19 @@ tile_map_data = PackedByteArray("AAACAAYAAQABAAcAAAADAAYAAQACAAcAAAAEAAYAAQACAAc
 tile_set = ExtResource("2_offal")
 
 [node name="Player" parent="." instance=ExtResource("1_30j8x")]
-position = Vector2(153, 72)
+position = Vector2(63, 72)
 
-[node name="Camera2D" type="Camera2D" parent="Player"]
-limit_bottom = 160
-position_smoothing_speed = 1.0
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Player"]
+remote_path = NodePath("../../Camera2D")
 
 [node name="Spike" parent="." instance=ExtResource("4_hxayq")]
-position = Vector2(110, 82)
+position = Vector2(612, 81)
 
 [node name="Spike2" parent="." instance=ExtResource("4_hxayq")]
-position = Vector2(92, 82)
+position = Vector2(594, 81)
 
 [node name="Spike3" parent="." instance=ExtResource("4_hxayq")]
-position = Vector2(74, 82)
+position = Vector2(576, 81)
 
 [node name="Block" parent="." instance=ExtResource("5_s022s")]
 position = Vector2(135, 45)
@@ -74,7 +79,7 @@ position = Vector2(351, 0)
 position = Vector2(63, 0)
 
 [node name="FloatingEnemy" parent="." instance=ExtResource("8_t4mmd")]
-position = Vector2(270, 126)
+position = Vector2(108, 18)
 
 [node name="Marker2D" type="Marker2D" parent="FloatingEnemy"]
 position = Vector2(0, -72)
@@ -84,3 +89,9 @@ position = Vector2(225, 99)
 
 [node name="PacingEnemy2" parent="." instance=ExtResource("9_kn4n7")]
 position = Vector2(513, 117)
+
+[node name="JumpingEnemy" parent="." instance=ExtResource("10_domb4")]
+position = Vector2(252, 198)
+
+[node name="JumpingEnemy2" parent="." instance=ExtResource("10_domb4")]
+position = Vector2(288, 180)
