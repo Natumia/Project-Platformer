@@ -1,0 +1,48 @@
+[gd_scene load_steps=6 format=3 uid="uid://cbuovq1ftxegr"]
+
+[ext_resource type="Script" uid="uid://co6aka72p1xun" path="res://system/use-interface/user_interface.gd" id="1_anjgw"]
+[ext_resource type="Texture2D" uid="uid://cxkdepnjv8chc" path="res://system/use-interface/tile_0046.png" id="1_kqktg"]
+[ext_resource type="Texture2D" uid="uid://pke3n8p6nn3d" path="res://system/use-interface/tile_0044.png" id="2_anjgw"]
+[ext_resource type="Texture2D" uid="uid://7r0wkql4o48k" path="res://system/use-interface/numbers/0.png" id="4_642ij"]
+[ext_resource type="Script" uid="uid://bf2f64u34exn7" path="res://system/components/score.gd" id="5_642ij"]
+
+[node name="UserInterface" type="CanvasLayer"]
+script = ExtResource("1_anjgw")
+
+[node name="FullHearts" type="TextureRect" parent="."]
+offset_left = 9.0
+offset_top = 9.0
+offset_right = 63.0
+offset_bottom = 27.0
+texture = ExtResource("2_anjgw")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="EmptyHearts" type="TextureRect" parent="."]
+offset_left = 9.0
+offset_top = 9.0
+offset_right = 63.0
+offset_bottom = 27.0
+texture = ExtResource("1_kqktg")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="ScoreContainer" type="HBoxContainer" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -95.0
+offset_top = 9.0
+offset_right = -11.0
+offset_bottom = 27.0
+grow_horizontal = 0
+theme_override_constants/separation = -6
+alignment = 2
+
+[node name="TextureRect" type="TextureRect" parent="ScoreContainer"]
+layout_mode = 2
+texture = ExtResource("4_642ij")
+
+[node name="Score" type="Node" parent="."]
+script = ExtResource("5_642ij")
+metadata/_custom_type_script = "uid://bf2f64u34exn7"

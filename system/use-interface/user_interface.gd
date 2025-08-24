@@ -3,6 +3,9 @@ extends CanvasLayer
 @onready var full_hearts: TextureRect = $FullHearts
 @onready var empty_hearts: TextureRect = $EmptyHearts
 
+@onready var score_container: HBoxContainer = $ScoreContainer
+var path = "res://system/use-interface/numbers/"
+@onready var score: Score = $Score
 
 func _ready() -> void:
 	var player_node = get_tree().get_first_node_in_group("Player")
@@ -15,3 +18,12 @@ func _ready() -> void:
 
 func update_health(amount) -> void:
 	full_hearts.size.x = amount * 18
+
+
+func update_score() -> void:
+	for child in score_container.get_children():
+		child.queue_free()
+	for i in str(int(score.current_score)):
+		var number = TextureRect.new()
+		score_container.add_child(number)
+		number.texture = load(path + i + ".png")

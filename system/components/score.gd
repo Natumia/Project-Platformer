@@ -14,6 +14,7 @@ static var current_score: float = 0.0:
 
 
 func _ready() -> void:
+	score_changed.connect(UserInterface.update_score)
 	if destructible:
 		destructible.destroying_object.connect(gain_score)
 

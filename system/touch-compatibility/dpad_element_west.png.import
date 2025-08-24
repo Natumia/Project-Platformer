@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dcdtt48hhh04r"
-path="res://.godot/imported/icon_arrow_curved.png-b26aa3b3341311bc1b784461fca27335.ctex"
+uid="uid://c3qrklooawcf5"
+path="res://.godot/imported/dpad_element_west.png-162e2f159c258a6320779a575013285c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://system/touch_compatibility/icon_arrow_curved.png"
-dest_files=["res://.godot/imported/icon_arrow_curved.png-b26aa3b3341311bc1b784461fca27335.ctex"]
+source_file="res://system/touch-compatibility/dpad_element_west.png"
+dest_files=["res://.godot/imported/dpad_element_west.png-162e2f159c258a6320779a575013285c.ctex"]
 
 [params]
 
