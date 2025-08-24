@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c3qrklooawcf5"
-path="res://.godot/imported/dpad_element_west.png-91b86a93e03d48e965f0832d6983ac6d.ctex"
+uid="uid://cro76gi6gwmjs"
+path="res://.godot/imported/dpad_element_east.png-c213266b27ea6d680f4f0b5d6489c562.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://system/touch_compatibility/dpad_element_west.png"
-dest_files=["res://.godot/imported/dpad_element_west.png-91b86a93e03d48e965f0832d6983ac6d.ctex"]
+source_file="res://system/touch-compatibility/dpad_element_east.png"
+dest_files=["res://.godot/imported/dpad_element_east.png-c213266b27ea6d680f4f0b5d6489c562.ctex"]
 
 [params]
 

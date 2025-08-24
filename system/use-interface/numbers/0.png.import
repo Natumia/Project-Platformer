@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b8lt3wcetjaid"
-path="res://.godot/imported/button_circle.png-f37535e936a4d1f69493859b20374046.ctex"
+uid="uid://7r0wkql4o48k"
+path="res://.godot/imported/0.png-453ab7fc90fff9a6c3339402917ecdd6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://system/touch_compatibility/button_circle.png"
-dest_files=["res://.godot/imported/button_circle.png-f37535e936a4d1f69493859b20374046.ctex"]
+source_file="res://system/use-interface/numbers/0.png"
+dest_files=["res://.godot/imported/0.png-453ab7fc90fff9a6c3339402917ecdd6.ctex"]
 
 [params]
 
