@@ -7,8 +7,10 @@ _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -3.28854, 0.0, 0, 0]
 point_count = 2
 
 [node name="BlockBreakEffect" type="CPUParticles2D"]
+emitting = false
 amount = 4
 texture = ExtResource("1_dn4fy")
+one_shot = true
 explosiveness = 1.0
 randomness = 0.5
 lifetime_randomness = 0.5

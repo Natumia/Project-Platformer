@@ -17,3 +17,4 @@ func emit_effect() -> void:
 		get_tree().get_root().add_child(new_effect)
 		new_effect.set_global_position(global_position)
 		new_effect.finished.connect(new_effect.queue_free)
+		new_effect.restart()
