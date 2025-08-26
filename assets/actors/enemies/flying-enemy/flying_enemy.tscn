@@ -1,0 +1,29 @@
+[gd_scene load_steps=4 format=3 uid="uid://c6pulgih6tvtg"]
+
+[ext_resource type="Script" uid="uid://bqlxprbwfx4x5" path="res://assets/actors/enemies/flying-enemy/flying_enemy.gd" id="1_3xo8x"]
+[ext_resource type="Texture2D" uid="uid://cswtgkl0f3h70" path="res://assets/tilemap-characters_packed.png" id="2_8s7sy"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8s7sy"]
+radius = 6.0
+
+[node name="FlyingEnemy" type="Area2D"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_3xo8x")
+direction_axis = -1.0
+metadata/_custom_type_script = "uid://d21ton4ha5n8m"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 2)
+shape = SubResource("CircleShape2D_8s7sy")
+debug_color = Color(0.954265, 0.21548, 0, 0.42)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_8s7sy")
+hframes = 3
+region_enabled = true
+region_rect = Rect2(144, 48, 72, 24)
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(-8.9407e-08, 0.500001)
+scale = Vector2(0.9, 0.85)
