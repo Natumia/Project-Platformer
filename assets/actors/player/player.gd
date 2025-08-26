@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+@onready var health: Health = $Health
+
 @onready var hit_box: HitBox = $HitBox
 
 @onready var jump_buffer_ray: RayCast2D = $JumpBufferRay
@@ -64,6 +66,8 @@ func _on_timer_timeout() -> void:
 
 func _on_hurt_box_area_entered(area: Area2D) -> void:
 	if area is Collectible:
+		if area is HealBox:
+			health.current_health += area.amount
 		area.collect()
 		return
 	var direction_to_area = global_position.direction_to(area.get_global_position())
