@@ -11,7 +11,7 @@ extends CharacterBody2D
 
 const GRAVITY: float = 200.0
 const MAX_SPEED: float = 100.0
-const JUMP_FORCE: float = 360.0
+const JUMP_FORCE: float = 380.0
 
 var can_jump: bool = false
 
@@ -34,9 +34,18 @@ func _physics_process(_delta: float) -> void:
 	
 	if Input.is_action_just_pressed("game_jump") and can_jump:
 		can_jump = false
+		var jump_timer = get_tree().create_timer(0.080)
 		velocity.y = -JUMP_FORCE
+		jump_timer.timeout.connect(variable_jump)
 	
 	move_and_slide()
+
+
+func variable_jump() -> void:
+	if Input.is_action_pressed("game_jump"):
+		return
+	else:
+		velocity.y += 200
 
 
 func apply_sprite_flip() -> void:

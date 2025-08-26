@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=4 uid="uid://cr1qcenavddp1"]
+[gd_scene load_steps=13 format=4 uid="uid://cr1qcenavddp1"]
 
 [ext_resource type="PackedScene" uid="uid://cvkjk6ousekyg" path="res://assets/actors/player/player.tscn" id="1_30j8x"]
 [ext_resource type="TileSet" uid="uid://ctynewv737o6p" path="res://scenes/tile-map/default.tres" id="2_offal"]
@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://da1vewukfedg8" path="res://assets/actors/enemies/pacing-enemy/pacing-enemy.tscn" id="9_kn4n7"]
 [ext_resource type="PackedScene" uid="uid://b65h40pdar313" path="res://assets/actors/enemies/jumping_enemy/jumping_enemy.tscn" id="10_domb4"]
 [ext_resource type="PackedScene" uid="uid://c6pulgih6tvtg" path="res://assets/actors/enemies/flying-enemy/flying_enemy.tscn" id="11_1s1fw"]
+[ext_resource type="PackedScene" uid="uid://5x7e2bxu4m43" path="res://assets/objects/collectibles/heal.tscn" id="12_hj4c3"]
 
 [node name="DebugWorld" type="Node2D"]
 
@@ -102,3 +103,9 @@ position = Vector2(621, 27)
 
 [node name="FlyingEnemy2" parent="." instance=ExtResource("11_1s1fw")]
 position = Vector2(657, 54)
+
+[node name="Heal" parent="." instance=ExtResource("12_hj4c3")]
+position = Vector2(477, 90)
+
+[node name="Heal2" parent="." instance=ExtResource("12_hj4c3")]
+position = Vector2(270, 63)
