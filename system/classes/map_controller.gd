@@ -1,3 +1,4 @@
+@tool
 extends Node2D
 class_name MapController
 
@@ -5,19 +6,48 @@ const PLAYER = preload("res://assets/actors/player/player.tscn")
 
 var current_player: CharacterBody2D = null
 
-@export var camera: Camera2D
-
-@export var death_area: Area2D
+@export var next_level: PackedScene
 @export var respawn_point: Marker2D
 
 @export var level_clear_area: Area2D
-@export var next_level: PackedScene
+@export var death_area: Area2D
 
 @export var checkpoint_area: Area2D
 var has_checkpoint: bool = false
 
+@export var camera: Camera2D
+
+
+func editor_build() -> void:
+	respawn_point = editor_spawn_node(Marker2D.new(), "RespawnPoint")
+	camera = editor_spawn_node(Camera2D.new(), "Camera")
+	death_area = editor_spawn_node(Area2D.new(), "DeathArea")
+	editor_set_collision(death_area)
+	
+	level_clear_area = editor_spawn_node(Area2D.new(), "ClearArea")
+	editor_set_collision(level_clear_area)
+	
+	checkpoint_area = editor_spawn_node(Area2D.new(), "CheckpointArea")
+	editor_set_collision(checkpoint_area)
+
+
+func editor_set_collision(input_node: Node) -> void:
+	input_node.set_collision_layer_value(1, false)
+	input_node.set_collision_mask_value(1, false)
+	input_node.set_collision_mask_value(2, true)
+
+
+func editor_spawn_node(input_node: Node, input_name: String) -> Node:
+	add_child(input_node)
+	input_node.owner = self
+	input_node.name = input_name
+	return input_node
+
 
 func _ready() -> void:
+	if Engine.is_editor_hint():
+		editor_build()
+	
 	current_player = get_tree().get_first_node_in_group("Player")
 	if current_player:
 		current_player.health.health_empty.connect(respawn_player)
