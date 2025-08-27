@@ -4,9 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://dso0kt8kbagfl" path="res://scenes/tile-map/tilemap-backgrounds_packed.png" id="2_d7nov"]
 [ext_resource type="TileSet" uid="uid://ctynewv737o6p" path="res://scenes/tile-map/default.tres" id="3_55khw"]
 
-[node name="2ndMap" type="Node2D" node_paths=PackedStringArray("respawn_point")]
+[node name="2ndMap" type="Node2D"]
 script = ExtResource("1_k33cw")
-respawn_point = NodePath("Respawn")
+editor_initialized = true
 metadata/_custom_type_script = "uid://bi281h6bbeffd"
 
 [node name="Parallax2D" type="Parallax2D" parent="."]

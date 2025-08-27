@@ -4,6 +4,8 @@ class_name MapController
 
 const PLAYER = preload("res://assets/actors/player/player.tscn")
 
+@export var editor_initialized: bool = false # BUG: I want this to not be an export. It shouldn't be an option.
+
 var current_player: CharacterBody2D = null
 
 @export var next_level: PackedScene
@@ -29,6 +31,8 @@ func editor_build() -> void:
 	
 	checkpoint_area = editor_spawn_node(Area2D.new(), "CheckpointArea")
 	editor_set_collision(checkpoint_area)
+	
+	editor_initialized = true
 
 
 func editor_set_collision(input_node: Node) -> void:
@@ -46,22 +50,25 @@ func editor_spawn_node(input_node: Node, input_name: String) -> Node:
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
+		if editor_initialized:
+			return
+		
 		editor_build()
-	
-	current_player = get_tree().get_first_node_in_group("Player")
-	if current_player:
-		current_player.health.health_empty.connect(respawn_player)
 	else:
-		respawn_player()
-	
-	if death_area:
-		death_area.body_entered.connect(death_area_respawn)
-	
-	if checkpoint_area:
-		checkpoint_area.body_entered.connect(obtain_checkpoint)
-	
-	if level_clear_area:
-		level_clear_area.body_entered.connect(clear_level)
+		current_player = get_tree().get_first_node_in_group("Player")
+		if current_player:
+			current_player.health.health_empty.connect(respawn_player)
+		else:
+			respawn_player()
+		
+		if death_area:
+			death_area.body_entered.connect(death_area_respawn)
+		
+		if checkpoint_area:
+			checkpoint_area.body_entered.connect(obtain_checkpoint)
+		
+		if level_clear_area:
+			level_clear_area.body_entered.connect(clear_level)
 
 
 func respawn_player() -> void:
