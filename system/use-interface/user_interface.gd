@@ -7,6 +7,7 @@ extends CanvasLayer
 var path = "res://system/use-interface/numbers/"
 @onready var score: Score = $Score
 
+
 func _ready() -> void:
 	var player_node = get_tree().get_first_node_in_group("Player")
 	if player_node:
