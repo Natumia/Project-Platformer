@@ -60,6 +60,7 @@ one_shot = true
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("1_tth6j")
+flip_h = true
 hframes = 9
 vframes = 3
 

@@ -1,0 +1,69 @@
+[gd_scene load_steps=7 format=4 uid="uid://bpo3lnclmu6y2"]
+
+[ext_resource type="Script" uid="uid://bi281h6bbeffd" path="res://system/classes/map_controller.gd" id="1_51pnj"]
+[ext_resource type="TileSet" uid="uid://ctynewv737o6p" path="res://scenes/tile-map/default.tres" id="2_4khdr"]
+[ext_resource type="PackedScene" uid="uid://da1vewukfedg8" path="res://assets/actors/enemies/pacing-enemy/pacing-enemy.tscn" id="3_xm6iw"]
+[ext_resource type="PackedScene" uid="uid://drwhu2lwxmc6b" path="res://assets/objects/blocks/breakable_block.tscn" id="4_fihoh"]
+[ext_resource type="PackedScene" uid="uid://imxf341qm6g5" path="res://assets/objects/collectibles/coin.tscn" id="5_kufev"]
+[ext_resource type="PackedScene" uid="uid://drgpbiagkdx1q" path="res://assets/objects/collectibles/diamond.tscn" id="6_ibcah"]
+
+[node name="FirstSteps" type="Node2D" node_paths=PackedStringArray("respawn_point", "level_clear_area", "death_area", "checkpoint_area", "camera")]
+script = ExtResource("1_51pnj")
+editor_initialized = true
+respawn_point = NodePath("RespawnPoint")
+level_clear_area = NodePath("ClearArea")
+death_area = NodePath("DeathArea")
+checkpoint_area = NodePath("CheckpointArea")
+camera = NodePath("Camera")
+metadata/_custom_type_script = "uid://bi281h6bbeffd"
+
+[node name="RespawnPoint" type="Marker2D" parent="."]
+position = Vector2(81, 99)
+
+[node name="Camera" type="Camera2D" parent="."]
+limit_left = 0
+limit_bottom = 160
+
+[node name="DeathArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="ClearArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CheckpointArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+position = Vector2(-9, 0)
+tile_map_data = PackedByteArray("AAAAAAEAAQADAAMAAAABAAIAAQADAAMAAAACAAcAAQADAAEAAAADAAgAAQACAAEAAAAEAAgAAQACAAEAAAAFAAgAAQACAAEAAAAGAAgAAQACAAEAAAAHAAgAAQACAAEAABAIAAgAAQACAAEAABAJAAgAAQACAAEAAAAKAAgAAQACAAEAAAABAAYAAQADAAYAAAABAAUAAQABAAYAABABAAQAAQADAAYAAAABAAMAAQABAAYAABAMAAcAAQADAAEAAAALAAcAAQABAAEAAAANAAgAAQACAAEAAAAOAAgAAQACAAEAAAAPAAgAAQACAAEAABAQAAgAAQACAAEAAAATAAcAAQACAAEAAAASAAcAAQABAAEAAAAUAAcAAQACAAEAAAAVAAcAAQACAAEAAAAWAAcAAQACAAEAABAXAAcAAQACAAEAAAAYAAcAAQACAAEAAAARAAgAAQACAAEAAAALAAgAAQAFAAEAAAAMAAgAAQAEAAEAAAACAAgAAQAEAAEAAAABAAcAAQAEAAEAAAAAAAIAAQAEAAEAAAASAAgAAQAFAAEAAAABAAgAAQACAAYAAAAAAAgAAQACAAYAABAAAAYAAQACAAYAAAAAAAMAAQACAAYAABAAAAQAAQACAAYAAAAUAAgAAQACAAYAABAXAAgAAQACAAYAAAATAAgAAQAEAAUAABAWAAgAAQACAAYAABAVAAgAAQAEAAUAABAYAAgAAQAEAAUAAAAAAAcAAQAEAAUAAAAAAAUAAQAEAAUAABAMAAYAAQAIAAQAAAAJAAcAAQAFAAYAAAAIAAcAAQAEAAYAABACAAYAAQAEAAYAABAWAAYAAQAEAAYAAAATAAYAAQAEAAYAABAEAAcAAQAEAAYAAAAOAAcAAQAFAAYAAAA=")
+tile_set = ExtResource("2_4khdr")
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="PacingEnemy" parent="Enemies" instance=ExtResource("3_xm6iw")]
+position = Vector2(297, 135)
+
+[node name="Blocks" type="Node2D" parent="."]
+
+[node name="Block" parent="Blocks" instance=ExtResource("4_fihoh")]
+position = Vector2(252, 81)
+
+[node name="Block2" parent="Blocks" instance=ExtResource("4_fihoh")]
+position = Vector2(270, 81)
+
+[node name="Block3" parent="Blocks" instance=ExtResource("4_fihoh")]
+position = Vector2(288, 81)
+
+[node name="Collectibles" type="Node2D" parent="."]
+
+[node name="Coin" parent="Collectibles" instance=ExtResource("5_kufev")]
+position = Vector2(135, 99)
+
+[node name="Coin2" parent="Collectibles" instance=ExtResource("5_kufev")]
+position = Vector2(162, 99)
+
+[node name="Diamond" parent="Collectibles" instance=ExtResource("6_ibcah")]
+position = Vector2(270, 117)

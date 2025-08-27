@@ -8,7 +8,7 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_b15p2"]
 radius = 6.0
 
-[node name="Coin" type="Area2D"]
+[node name="Diamond" type="Area2D"]
 collision_mask = 0
 script = ExtResource("1_at6xb")
 metadata/_custom_type_script = "uid://d5bslsaa1efp"

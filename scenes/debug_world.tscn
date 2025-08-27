@@ -26,12 +26,13 @@ size = Vector2(1116, 153)
 
 [node name="DebugWorld" type="Node2D" node_paths=PackedStringArray("respawn_point", "level_clear_area", "death_area", "checkpoint_area", "camera")]
 script = ExtResource("1_h81ej")
+editor_initialized = true
 next_level = ExtResource("2_4ve1n")
-respawn_point = NodePath("RespawnPoint")
-level_clear_area = NodePath("ClearArea")
-death_area = NodePath("DeathArea")
-checkpoint_area = NodePath("CheckpointArea")
-camera = NodePath("Camera")
+respawn_point = NodePath("RespawnPoint2")
+level_clear_area = NodePath("ClearArea2")
+death_area = NodePath("DeathArea2")
+checkpoint_area = NodePath("CheckpointArea2")
+camera = NodePath("Camera2")
 metadata/_custom_type_script = "uid://bi281h6bbeffd"
 
 [node name="Parallax2D" type="Parallax2D" parent="."]
@@ -172,5 +173,21 @@ collision_layer = 0
 collision_mask = 2
 
 [node name="CheckpointArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="RespawnPoint2" type="Marker2D" parent="."]
+
+[node name="Camera2" type="Camera2D" parent="."]
+
+[node name="DeathArea2" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="ClearArea2" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CheckpointArea2" type="Area2D" parent="."]
 collision_layer = 0
 collision_mask = 2
