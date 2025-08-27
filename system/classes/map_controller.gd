@@ -7,6 +7,7 @@ var current_player: CharacterBody2D = null
 
 @export var camera: Camera2D
 
+@export var death_area: Area2D
 @export var respawn_point: Marker2D
 
 @export var level_clear_area: Area2D
@@ -22,6 +23,9 @@ func _ready() -> void:
 		current_player.health.health_empty.connect(respawn_player)
 	else:
 		respawn_player()
+	
+	if death_area:
+		death_area.body_entered.connect(death_area_respawn)
 	
 	if checkpoint_area:
 		checkpoint_area.body_entered.connect(obtain_checkpoint)
@@ -69,3 +73,7 @@ func clear_level(_body) -> void:
 		return
 	
 	get_tree().change_scene_to_packed.call_deferred(next_level)
+
+
+func death_area_respawn(_body) -> void:
+	respawn_player()

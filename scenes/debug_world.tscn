@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=4 uid="uid://cr1qcenavddp1"]
+[gd_scene load_steps=18 format=4 uid="uid://cr1qcenavddp1"]
 
 [ext_resource type="PackedScene" uid="uid://cvkjk6ousekyg" path="res://assets/actors/player/player.tscn" id="1_30j8x"]
 [ext_resource type="Script" uid="uid://bi281h6bbeffd" path="res://system/classes/map_controller.gd" id="1_h81ej"]
@@ -21,9 +21,13 @@ size = Vector2(19, 36)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4ve1n"]
 size = Vector2(99, 99)
 
-[node name="DebugWorld" type="Node2D" node_paths=PackedStringArray("camera", "respawn_point", "level_clear_area", "checkpoint_area")]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5diwr"]
+size = Vector2(1116, 153)
+
+[node name="DebugWorld" type="Node2D" node_paths=PackedStringArray("camera", "death_area", "respawn_point", "level_clear_area", "checkpoint_area")]
 script = ExtResource("1_h81ej")
 camera = NodePath("Camera2D")
+death_area = NodePath("PlayerDeath")
 respawn_point = NodePath("Respawn")
 level_clear_area = NodePath("FinishLevel")
 next_level = ExtResource("2_4ve1n")
@@ -65,6 +69,14 @@ metadata/_edit_group_ = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FinishLevel"]
 position = Vector2(31.5, -4.5)
 shape = SubResource("RectangleShape2D_4ve1n")
+
+[node name="PlayerDeath" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDeath"]
+position = Vector2(324, 288)
+shape = SubResource("RectangleShape2D_5diwr")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(63, 72)
