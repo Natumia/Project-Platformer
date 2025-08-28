@@ -4,7 +4,7 @@ extends CanvasLayer
 @onready var empty_hearts: TextureRect = $EmptyHearts
 
 @onready var score_container: HBoxContainer = $ScoreContainer
-var path = "res://system/use-interface/numbers/"
+var path = "res://system/user-interface/numbers/"
 @onready var score: Score = $Score
 
 

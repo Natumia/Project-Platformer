@@ -1,9 +1,9 @@
 [gd_scene load_steps=6 format=3 uid="uid://cbuovq1ftxegr"]
 
-[ext_resource type="Script" uid="uid://co6aka72p1xun" path="res://system/use-interface/user_interface.gd" id="1_anjgw"]
-[ext_resource type="Texture2D" uid="uid://cxkdepnjv8chc" path="res://system/use-interface/tile_0046.png" id="1_kqktg"]
-[ext_resource type="Texture2D" uid="uid://pke3n8p6nn3d" path="res://system/use-interface/tile_0044.png" id="2_anjgw"]
-[ext_resource type="Texture2D" uid="uid://7r0wkql4o48k" path="res://system/use-interface/numbers/0.png" id="4_642ij"]
+[ext_resource type="Script" uid="uid://co6aka72p1xun" path="res://system/user-interface/user_interface.gd" id="1_anjgw"]
+[ext_resource type="Texture2D" uid="uid://cxkdepnjv8chc" path="res://system/user-interface/tile_0046.png" id="1_kqktg"]
+[ext_resource type="Texture2D" uid="uid://pke3n8p6nn3d" path="res://system/user-interface/tile_0044.png" id="2_anjgw"]
+[ext_resource type="Texture2D" uid="uid://7r0wkql4o48k" path="res://system/user-interface/numbers/0.png" id="4_642ij"]
 [ext_resource type="Script" uid="uid://bf2f64u34exn7" path="res://system/components/score.gd" id="5_642ij"]
 
 [node name="UserInterface" type="CanvasLayer"]
