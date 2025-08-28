@@ -20,7 +20,10 @@ var can_jump: bool = false
 
 func _physics_process(_delta: float) -> void:
 	var input_vector = Input.get_vector("game_left", "game_right", "game_down", "game_up")
-	velocity.x = lerp(velocity.x, input_vector.x * MAX_SPEED, 0.2)
+	if input_vector != Vector2.ZERO:
+		velocity.x = lerp(velocity.x, input_vector.x * MAX_SPEED, 0.1)
+	else:
+		velocity.x = lerp(velocity.x, 0.0, 0.2)
 	
 	if abs(velocity.x) < 1.0:
 		velocity.x = 0.0
@@ -40,7 +43,7 @@ func _physics_process(_delta: float) -> void:
 		sound_player.play_sound(0)
 		
 		can_jump = false
-		var jump_timer = get_tree().create_timer(0.080)
+		var jump_timer = get_tree().create_timer(0.050)
 		velocity.y = -JUMP_FORCE
 		jump_timer.timeout.connect(variable_jump)
 	
@@ -51,7 +54,7 @@ func variable_jump() -> void:
 	if Input.is_action_pressed("game_jump"):
 		return
 	else:
-		velocity.y += 200
+		velocity.y += 160
 
 
 func apply_sprite_flip() -> void:
