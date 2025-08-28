@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+@onready var sound_player: SoundPlayer = $SoundPlayer
+
 @onready var health: Health = $Health
 
 @onready var hit_box: HitBox = $HitBox
@@ -33,6 +35,10 @@ func _physics_process(_delta: float) -> void:
 	apply_gravity()
 	
 	if Input.is_action_just_pressed("game_jump") and can_jump:
+		# TEST: Getting it to work.
+		await get_tree().create_timer(0.05).timeout
+		sound_player.play_sound(0)
+		
 		can_jump = false
 		var jump_timer = get_tree().create_timer(0.080)
 		velocity.y = -JUMP_FORCE
@@ -79,6 +85,9 @@ func _on_hurt_box_area_entered(area: Area2D) -> void:
 			health.current_health += area.amount
 		area.collect()
 		return
+	
+	sound_player.play_sound(1)
+	
 	var direction_to_area = global_position.direction_to(area.get_global_position())
 	if direction_to_area.x >= 0.0:
 		velocity = Vector2(-600, -200)
