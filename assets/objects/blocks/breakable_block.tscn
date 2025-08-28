@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://drwhu2lwxmc6b"]
+[gd_scene load_steps=11 format=3 uid="uid://drwhu2lwxmc6b"]
 
 [ext_resource type="Texture2D" uid="uid://bl3ncjelml6kr" path="res://scenes/tile-map/tilemap_packed.png" id="1_h7gkj"]
 [ext_resource type="Script" uid="uid://dmqg3j7xpe8mh" path="res://system/classes/hurt_box.gd" id="2_mmty1"]
@@ -6,6 +6,8 @@
 [ext_resource type="Script" uid="uid://bf2f64u34exn7" path="res://system/components/score.gd" id="4_70yqx"]
 [ext_resource type="Script" uid="uid://ctc8vx1hu8y1b" path="res://system/classes/effect.gd" id="5_hvnga"]
 [ext_resource type="PackedScene" uid="uid://cmufh7dljpy4i" path="res://assets/objects/blocks/block_break_effect.tscn" id="6_3tdae"]
+[ext_resource type="Script" uid="uid://dwrsoo55knv8x" path="res://system/classes/sound_player.gd" id="7_npv74"]
+[ext_resource type="AudioStream" uid="uid://c5gt7w0kori3r" path="res://assets/objects/blocks/Hit_13.wav" id="8_yj67p"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mmty1"]
 size = Vector2(16, 16)
@@ -50,3 +52,10 @@ metadata/_custom_type_script = "uid://ctc8vx1hu8y1b"
 script = ExtResource("4_70yqx")
 destructible = NodePath("../Destructible")
 metadata/_custom_type_script = "uid://bf2f64u34exn7"
+
+[node name="SoundPlayer" type="Node" parent="."]
+script = ExtResource("7_npv74")
+loaded_sounds = Array[AudioStream]([ExtResource("8_yj67p")])
+metadata/_custom_type_script = "uid://dwrsoo55knv8x"
+
+[connection signal="destroying_object" from="Destructible" to="SoundPlayer" method="play_sound" binds= [0]]

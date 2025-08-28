@@ -1,9 +1,11 @@
-[gd_scene load_steps=6 format=3 uid="uid://drgpbiagkdx1q"]
+[gd_scene load_steps=8 format=3 uid="uid://drgpbiagkdx1q"]
 
 [ext_resource type="Script" uid="uid://d5bslsaa1efp" path="res://assets/objects/collectibles/collectible.gd" id="1_at6xb"]
 [ext_resource type="Texture2D" uid="uid://bl3ncjelml6kr" path="res://scenes/tile-map/tilemap_packed.png" id="2_e5uhi"]
 [ext_resource type="Script" uid="uid://ca7voo6ig3jpa" path="res://system/components/destructible.gd" id="3_8ukgd"]
 [ext_resource type="Script" uid="uid://bf2f64u34exn7" path="res://system/components/score.gd" id="4_e5uhi"]
+[ext_resource type="Script" uid="uid://dwrsoo55knv8x" path="res://system/classes/sound_player.gd" id="5_qikpp"]
+[ext_resource type="AudioStream" uid="uid://baiysv2gs71wk" path="res://assets/objects/collectibles/Shiny_object.wav" id="6_orday"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_b15p2"]
 radius = 6.0
@@ -31,3 +33,10 @@ script = ExtResource("4_e5uhi")
 destructible = NodePath("../Destructible")
 score_gained = 500.0
 metadata/_custom_type_script = "uid://bf2f64u34exn7"
+
+[node name="SoundPlayer" type="Node" parent="."]
+script = ExtResource("5_qikpp")
+loaded_sounds = Array[AudioStream]([ExtResource("6_orday")])
+metadata/_custom_type_script = "uid://dwrsoo55knv8x"
+
+[connection signal="destroying_object" from="Destructible" to="SoundPlayer" method="play_sound" binds= [0]]
