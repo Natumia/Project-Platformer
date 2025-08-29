@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+signal player_died
+
 @onready var sound_player: SoundPlayer = $SoundPlayer
 
 @onready var health: Health = $Health
@@ -19,8 +21,12 @@ const JUMP_FORCE: float = 380.0
 
 var can_jump: bool = false
 
+@export var can_input: bool = false
 
 func _physics_process(_delta: float) -> void:
+	if not can_input:
+		return
+	
 	var input_vector = Input.get_vector("game_left", "game_right", "game_down", "game_up")
 	if input_vector != Vector2.ZERO:
 		animation_player.play("run")
@@ -106,3 +112,12 @@ func _on_hurt_box_area_entered(area: Area2D) -> void:
 		velocity = Vector2(-600, -200)
 	else:
 		velocity = Vector2(600, -200)
+
+
+func play_death_animation() -> void:
+	animation_player.play("death")
+	can_input = false
+
+
+func defeat_player() -> void:
+	player_died.emit() 

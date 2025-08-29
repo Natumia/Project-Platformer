@@ -62,7 +62,7 @@ func _ready() -> void:
 	else:
 		current_player = get_tree().get_first_node_in_group("Player")
 		if current_player:
-			current_player.health.health_empty.connect(respawn_player) # TODO: Replace with a respawn signal from death anim
+			current_player.player_died.connect(respawn_player) # TODO: Replace with a respawn signal from death anim
 		else:
 			respawn_player()
 		
@@ -94,7 +94,7 @@ func spawn_player(target_position: Vector2 = Vector2.ZERO) -> void:
 	add_child(new_player)
 	new_player.global_position = target_position
 	current_player = new_player
-	current_player.health.health_empty.connect(respawn_player)
+	current_player.player_died.connect(respawn_player)
 	current_player.health.health_changed.connect(UserInterface.update_health)
 	current_player.health.health_changed.emit(current_player.health.current_health)
 	if camera:
