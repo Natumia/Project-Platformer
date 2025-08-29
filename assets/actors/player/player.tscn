@@ -339,7 +339,6 @@ can_input = true
 [node name="SoundPlayer" type="Node" parent="."]
 script = ExtResource("6_tydld")
 loaded_sounds = Array[AudioStream]([ExtResource("3_17qq1"), ExtResource("4_w3rvc")])
-metadata/_custom_type_script = "uid://dwrsoo55knv8x"
 
 [node name="Health" type="Node" parent="." node_paths=PackedStringArray("hurt_box")]
 script = ExtResource("2_dbetb")

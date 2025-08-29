@@ -1,0 +1,145 @@
+[gd_scene load_steps=12 format=4 uid="uid://bpo3lnclmu6y2"]
+
+[ext_resource type="Script" uid="uid://bi281h6bbeffd" path="res://system/classes/map_controller.gd" id="1_51pnj"]
+[ext_resource type="TileSet" uid="uid://ctynewv737o6p" path="res://scenes/tile-map/default.tres" id="2_4khdr"]
+[ext_resource type="Texture2D" uid="uid://bl3ncjelml6kr" path="res://scenes/tile-map/tilemap_packed.png" id="2_fqubi"]
+[ext_resource type="PackedScene" uid="uid://da1vewukfedg8" path="res://assets/actors/enemies/pacing-enemy/pacing-enemy.tscn" id="3_xm6iw"]
+[ext_resource type="PackedScene" uid="uid://drwhu2lwxmc6b" path="res://assets/objects/blocks/breakable_block.tscn" id="4_fihoh"]
+[ext_resource type="PackedScene" uid="uid://imxf341qm6g5" path="res://assets/objects/collectibles/coin.tscn" id="5_kufev"]
+[ext_resource type="PackedScene" uid="uid://drgpbiagkdx1q" path="res://assets/objects/collectibles/diamond.tscn" id="6_ibcah"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hu8fv"]
+size = Vector2(18, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oq6b0"]
+atlas = ExtResource("2_fqubi")
+region = Rect2(198, 90, 18, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j1b8u"]
+atlas = ExtResource("2_fqubi")
+region = Rect2(216, 90, 18, 18)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wtu7t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oq6b0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j1b8u")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
+
+[node name="FirstSteps" type="Node2D" node_paths=PackedStringArray("respawn_point", "level_clear_area", "death_area", "checkpoint_area", "camera")]
+script = ExtResource("1_51pnj")
+editor_initialized = true
+respawn_point = NodePath("RespawnPoint")
+level_clear_area = NodePath("ClearArea")
+death_area = NodePath("DeathArea")
+checkpoint_area = NodePath("CheckpointArea")
+camera = NodePath("Camera")
+
+[node name="RespawnPoint" type="Marker2D" parent="."]
+position = Vector2(81, 99)
+
+[node name="Camera" type="Camera2D" parent="."]
+limit_left = 0
+limit_bottom = 160
+
+[node name="DeathArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="ClearArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CheckpointArea" type="Area2D" parent="."]
+position = Vector2(324, 99)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CheckpointArea"]
+position = Vector2(0, 9)
+shape = SubResource("RectangleShape2D_hu8fv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CheckpointArea"]
+sprite_frames = SubResource("SpriteFrames_wtu7t")
+frame_progress = 0.0136752
+
+[node name="SpriteBottom" type="Sprite2D" parent="CheckpointArea"]
+position = Vector2(0, 18)
+texture = ExtResource("2_fqubi")
+region_enabled = true
+region_rect = Rect2(198, 108, 18, 18)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+position = Vector2(-9, 0)
+tile_map_data = PackedByteArray("AAAAAAEAAQADAAMAAAABAAIAAQADAAMAAAACAAcAAQADAAEAAAADAAgAAQACAAEAAAAEAAgAAQACAAEAAAAFAAgAAQACAAEAABAGAAgAAQACAAEAAAAHAAgAAQACAAEAABAIAAgAAQACAAEAABAJAAgAAQACAAEAABAKAAgAAQACAAEAAAABAAYAAQADAAYAAAABAAUAAQABAAYAABABAAQAAQADAAYAAAABAAMAAQABAAYAABANAAgAAQACAAEAABAOAAgAAQACAAEAAAAPAAgAAQACAAEAABAQAAgAAQACAAEAAAATAAcAAQACAAEAAAASAAcAAQABAAEAAAAUAAcAAQACAAEAAAAVAAcAAQACAAEAAAAWAAcAAQACAAEAABAXAAcAAQACAAEAABAYAAcAAQACAAEAAAARAAgAAQACAAEAAAALAAgAAQACAAEAAAAMAAgAAQACAAEAABACAAgAAQAEAAEAAAABAAcAAQAEAAEAAAAAAAIAAQAEAAEAAAASAAgAAQAFAAEAAAABAAgAAQACAAYAAAAAAAgAAQACAAYAABAAAAYAAQACAAYAAAAAAAMAAQACAAYAABAAAAQAAQACAAYAAAAUAAgAAQACAAYAABAXAAgAAQACAAYAAAATAAgAAQAEAAUAABAWAAgAAQACAAYAABAVAAgAAQAEAAUAABAYAAgAAQAEAAUAAAAAAAcAAQAEAAUAAAAAAAUAAQAEAAUAABAJAAcAAQAFAAYAAAAIAAcAAQAEAAYAABACAAYAAQAEAAYAABAWAAYAAQAEAAYAAAATAAYAAQAEAAYAABAEAAcAAQAEAAYAAAAOAAcAAQAFAAYAAAALAAcAAQAIAAQAAAANAAcAAQAIAAQAAAAZAAcAAQACAAEAABAaAAcAAQACAAEAAAAbAAcAAQACAAEAAAAcAAcAAQACAAEAABAdAAcAAQACAAEAAAAeAAcAAQACAAEAAAAfAAcAAQACAAEAAAAgAAcAAQACAAEAABAhAAcAAQACAAEAAAAiAAcAAQACAAEAAAAdAAYAAQARAAYAAAAdAAUAAQAQAAUAAAAdAAQAAQAQAAUAAAAdAAMAAQAQAAUAAAAdAAIAAQARAAQAAAAcAAAAAQARAAAAAAAcAAEAAQARAAEAAAAcAAIAAQARAAIAAAAdAAAAAQASAAAAAAAdAAEAAQASAAEAAAAeAAAAAQATAAAAAAAeAAEAAQATAAEAAAAeAAIAAQATAAIAAAAaAAYAAQAFAAYAAAAZAAYAAQAFAAYAABAgAAYAAQAEAAYAABAhAAYAAQAEAAYAAAAZAAgAAQAEAAUAAAAdAAgAAQACAAYAAAAbAAgAAQACAAYAABAgAAgAAQACAAYAAAAiAAgAAQACAAYAABAeAAgAAQAEAAUAABAfAAgAAQACAAYAABAcAAgAAQAEAAUAAAAaAAgAAQAEAAUAAAAhAAgAAQAEAAUAABA=")
+tile_set = ExtResource("2_4khdr")
+
+[node name="Collectibles" type="Node2D" parent="."]
+
+[node name="Coin" parent="Collectibles" instance=ExtResource("5_kufev")]
+position = Vector2(117, 126)
+
+[node name="Coin4" parent="Collectibles" instance=ExtResource("5_kufev")]
+position = Vector2(216, 81)
+
+[node name="Coin5" parent="Collectibles" instance=ExtResource("5_kufev")]
+position = Vector2(252, 81)
+
+[node name="Coin2" parent="Collectibles" instance=ExtResource("5_kufev")]
+position = Vector2(144, 126)
+
+[node name="Coin3" parent="Collectibles" instance=ExtResource("5_kufev")]
+position = Vector2(171, 126)
+
+[node name="Coin6" parent="Collectibles" instance=ExtResource("5_kufev")]
+position = Vector2(360, 108)
+
+[node name="Coin7" parent="Collectibles" instance=ExtResource("5_kufev")]
+position = Vector2(387, 108)
+
+[node name="Coin8" parent="Collectibles" instance=ExtResource("5_kufev")]
+position = Vector2(414, 108)
+
+[node name="Coin9" parent="Collectibles" instance=ExtResource("5_kufev")]
+position = Vector2(441, 108)
+
+[node name="Coin10" parent="Collectibles" instance=ExtResource("5_kufev")]
+position = Vector2(468, 108)
+
+[node name="Diamond" parent="Collectibles" instance=ExtResource("6_ibcah")]
+position = Vector2(414, 9)
+
+[node name="Blocks" type="Node2D" parent="."]
+
+[node name="Block" parent="Blocks" instance=ExtResource("4_fihoh")]
+position = Vector2(216, 81)
+
+[node name="Block2" parent="Blocks" instance=ExtResource("4_fihoh")]
+position = Vector2(252, 81)
+
+[node name="Block3" parent="Blocks" instance=ExtResource("4_fihoh")]
+position = Vector2(396, 63)
+
+[node name="Block4" parent="Blocks" instance=ExtResource("4_fihoh")]
+position = Vector2(414, 63)
+
+[node name="Block5" parent="Blocks" instance=ExtResource("4_fihoh")]
+position = Vector2(432, 63)
+
+[node name="Block6" parent="Blocks" instance=ExtResource("4_fihoh")]
+position = Vector2(360, 90)
+
+[node name="Block7" parent="Blocks" instance=ExtResource("4_fihoh")]
+position = Vector2(468, 90)
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="PacingEnemy" parent="Enemies" instance=ExtResource("3_xm6iw")]
+position = Vector2(585, 117)
