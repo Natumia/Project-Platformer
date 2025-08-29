@@ -32,4 +32,4 @@ script = ExtResource("4_f0ux6")
 loaded_sounds = Array[AudioStream]([ExtResource("5_efnev")])
 metadata/_custom_type_script = "uid://dwrsoo55knv8x"
 
-[connection signal="destroying_object" from="Destructible" to="SoundPlayer" method="play_sound" binds= [0]]
+[connection signal="collecting" from="." to="." method="collect" binds= [0]]
