@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+@onready var color_rect: ColorRect = $ColorRect
+
 @onready var full_hearts: TextureRect = $FullHearts
 @onready var empty_hearts: TextureRect = $EmptyHearts
 
@@ -28,3 +30,15 @@ func update_score() -> void:
 		var number = TextureRect.new()
 		score_container.add_child(number)
 		number.texture = load(path + i + ".png")
+
+
+func fade_in() -> void:
+	var tween = create_tween()
+	tween.tween_property(color_rect, "color", Color.TRANSPARENT, 0.25)
+	await tween.finished
+
+
+func fade_out() -> void:
+	var tween = create_tween()
+	tween.tween_property(color_rect, "color", Color.BLACK, 0.25)
+	await tween.finished

@@ -113,8 +113,12 @@ func clear_level(_body) -> void:
 	if next_level == null:
 		printerr("No next level selected.")
 		return
-	
-	get_tree().change_scene_to_packed.call_deferred(next_level)
+	# NOTE: Hacky but I don't care lmao
+	current_player.can_input = false
+	await UserInterface.fade_out()
+	get_tree().change_scene_to_packed(next_level)
+	await UserInterface.fade_in()
+	current_player.can_input = false
 
 
 func death_area_respawn(_body) -> void:

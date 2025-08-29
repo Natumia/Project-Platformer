@@ -4,10 +4,19 @@
 [ext_resource type="Texture2D" uid="uid://cxkdepnjv8chc" path="res://system/user-interface/tile_0046.png" id="1_kqktg"]
 [ext_resource type="Texture2D" uid="uid://pke3n8p6nn3d" path="res://system/user-interface/tile_0044.png" id="2_anjgw"]
 [ext_resource type="Texture2D" uid="uid://7r0wkql4o48k" path="res://system/user-interface/numbers/0.png" id="4_642ij"]
-[ext_resource type="Script" uid="uid://bf2f64u34exn7" path="res://system/components/score.gd" id="5_642ij"]
+[ext_resource type="Script" path="res://system/components/score.gd" id="5_642ij"]
 
 [node name="UserInterface" type="CanvasLayer"]
+process_mode = 3
 script = ExtResource("1_anjgw")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0)
 
 [node name="FullHearts" type="TextureRect" parent="."]
 offset_left = 9.0
@@ -45,4 +54,3 @@ texture = ExtResource("4_642ij")
 
 [node name="Score" type="Node" parent="."]
 script = ExtResource("5_642ij")
-metadata/_custom_type_script = "uid://bf2f64u34exn7"
