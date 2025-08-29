@@ -3,6 +3,8 @@ extends Node2D
 class_name MapController
 
 const PLAYER = preload("res://assets/actors/player/player.tscn")
+const CHECKPOINT_SOUND = preload("res://assets/objects/checkpoint/Power_up_22.wav")
+const CHECKPOINT = preload("res://assets/objects/checkpoint/checkpoint.tscn")
 
 @export var editor_initialized: bool = false # BUG: I want this to not be an export. It shouldn't be an option.
 
@@ -14,7 +16,7 @@ var current_player: CharacterBody2D = null
 @export var level_clear_area: Area2D
 @export var death_area: Area2D
 
-@export var checkpoint_area: Area2D
+@export var checkpoint: Area2D
 var has_checkpoint: bool = false
 
 @export var camera: Camera2D
@@ -29,8 +31,9 @@ func editor_build() -> void:
 	level_clear_area = editor_spawn_node(Area2D.new(), "ClearArea")
 	editor_set_collision(level_clear_area)
 	
-	checkpoint_area = editor_spawn_node(Area2D.new(), "CheckpointArea")
-	editor_set_collision(checkpoint_area)
+	checkpoint = CHECKPOINT.instantiate()
+	editor_spawn_node(checkpoint, "Checkpoint")
+	editor_set_collision(checkpoint)
 	
 	editor_spawn_node(TileMapLayer.new(), "TileMapLayer")
 	editor_spawn_node(Node2D.new(), "Collectibles")
@@ -69,8 +72,8 @@ func _ready() -> void:
 		if death_area:
 			death_area.body_entered.connect(death_area_respawn)
 		
-		if checkpoint_area:
-			checkpoint_area.body_entered.connect(obtain_checkpoint)
+		if checkpoint:
+			checkpoint.body_entered.connect(obtain_checkpoint)
 		
 		if level_clear_area:
 			level_clear_area.body_entered.connect(clear_level)
@@ -82,7 +85,7 @@ func respawn_player() -> void:
 	
 	var target_position: Vector2 = Vector2.ZERO
 	if has_checkpoint:
-		target_position = checkpoint_area.global_position
+		target_position = checkpoint.global_position
 	elif respawn_point:
 		target_position = respawn_point.global_position
 	
@@ -105,7 +108,13 @@ func spawn_player(target_position: Vector2 = Vector2.ZERO) -> void:
 
 func obtain_checkpoint(_body) -> void:
 	if not has_checkpoint:
+		var sound_effect = AudioStreamPlayer.new()
+		sound_effect.set_stream(CHECKPOINT_SOUND)
+		sound_effect.finished.connect(sound_effect.queue_free)
+		get_tree().get_root().add_child(sound_effect)
+		sound_effect.play()
 		has_checkpoint = true
+		checkpoint.get_node("AnimatedSprite2D").speed_scale = 3.0
 		print_rich("[color=aqua]Checkpoint obtained![/color]")
 
 
