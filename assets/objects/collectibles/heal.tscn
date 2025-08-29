@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bl3ncjelml6kr" path="res://scenes/tile-map/tilemap_packed.png" id="2_56a58"]
 [ext_resource type="Script" uid="uid://ca7voo6ig3jpa" path="res://system/components/destructible.gd" id="3_f0ux6"]
 [ext_resource type="Script" uid="uid://dwrsoo55knv8x" path="res://system/classes/sound_player.gd" id="4_f0ux6"]
-[ext_resource type="AudioStream" uid="uid://blo4ukk4leefr" path="res://assets/objects/collectibles/Power_up_19.wav" id="5_efnev"]
+[ext_resource type="AudioStream" uid="uid://b2i0c81o5cs7k" path="res://assets/objects/collectibles/Power_up_3.wav" id="5_f0ux6"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_efnev"]
 radius = 6.0
@@ -29,7 +29,7 @@ metadata/_custom_type_script = "uid://ca7voo6ig3jpa"
 
 [node name="SoundPlayer" type="Node" parent="."]
 script = ExtResource("4_f0ux6")
-loaded_sounds = Array[AudioStream]([ExtResource("5_efnev")])
+loaded_sounds = Array[AudioStream]([ExtResource("5_f0ux6")])
 metadata/_custom_type_script = "uid://dwrsoo55knv8x"
 
 [connection signal="collecting" from="." to="." method="collect" binds= [0]]

@@ -74,9 +74,8 @@ script = ExtResource("3_3j7nu")
 parent_node = NodePath("..")
 metadata/_custom_type_script = "uid://ca7voo6ig3jpa"
 
-[node name="Score" type="Node" parent="." node_paths=PackedStringArray("destructible")]
+[node name="Score" type="Node" parent="."]
 script = ExtResource("4_b15p2")
-destructible = NodePath("../Destructible")
 score_gained = 100.0
 metadata/_custom_type_script = "uid://bf2f64u34exn7"
 
@@ -85,4 +84,5 @@ script = ExtResource("5_c7gvl")
 loaded_sounds = Array[AudioStream]([ExtResource("6_mseo4")])
 metadata/_custom_type_script = "uid://dwrsoo55knv8x"
 
+[connection signal="collecting" from="." to="Score" method="gain_score"]
 [connection signal="collecting" from="." to="SoundPlayer" method="play_sound" binds= [0]]
