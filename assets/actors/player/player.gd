@@ -9,7 +9,9 @@ extends CharacterBody2D
 @onready var jump_buffer_ray: RayCast2D = $JumpBufferRay
 @onready var coyote_timer: Timer = $CoyoteTimer
 
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var sprite_2d: Sprite2D = $Sprite2D
+@onready var cpu_particles_2d: CPUParticles2D = $CPUParticles2D
 
 const GRAVITY: float = 200.0
 const MAX_SPEED: float = 100.0
@@ -21,9 +23,16 @@ var can_jump: bool = false
 func _physics_process(_delta: float) -> void:
 	var input_vector = Input.get_vector("game_left", "game_right", "game_down", "game_up")
 	if input_vector != Vector2.ZERO:
+		animation_player.play("run")
 		velocity.x = lerp(velocity.x, input_vector.x * MAX_SPEED, 0.1)
 	else:
+		animation_player.play("idle")
 		velocity.x = lerp(velocity.x, 0.0, 0.2)
+	
+	if abs(velocity.x) >= MAX_SPEED * 0.8 and is_on_floor():
+		cpu_particles_2d.emitting = true
+	else:
+		cpu_particles_2d.emitting = false
 	
 	if abs(velocity.x) < 1.0:
 		velocity.x = 0.0
@@ -67,6 +76,7 @@ func apply_sprite_flip() -> void:
 
 func apply_gravity() -> void:
 	if not is_on_floor():
+		animation_player.play("jump")
 		if coyote_timer.is_stopped():
 			coyote_timer.start()
 		velocity.y = lerp(velocity.y, GRAVITY, 0.05)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://cvkjk6ousekyg"]
+[gd_scene load_steps=19 format=3 uid="uid://cvkjk6ousekyg"]
 
 [ext_resource type="Script" uid="uid://bbxy11jutk7r5" path="res://assets/actors/player/player.gd" id="1_lqw6a"]
 [ext_resource type="Texture2D" uid="uid://cswtgkl0f3h70" path="res://assets/tilemap-characters_packed.png" id="1_tth6j"]
@@ -18,6 +18,83 @@ size = Vector2(12, 19)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tydld"]
 size = Vector2(10, 1)
+
+[sub_resource type="Animation" id="Animation_17qq1"]
+resource_name = "idle"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_5m0ao"]
+resource_name = "run"
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [1, 0]
+}
+
+[sub_resource type="Animation" id="Animation_w3rvc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Animation_md2vi"]
+resource_name = "jump"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_md2vi"]
+_data = {
+&"RESET": SubResource("Animation_w3rvc"),
+&"idle": SubResource("Animation_17qq1"),
+&"jump": SubResource("Animation_md2vi"),
+&"run": SubResource("Animation_5m0ao")
+}
+
+[sub_resource type="Curve" id="Curve_17qq1"]
+_data = [Vector2(0, 0), 0.0, 4.34443, 0, 0, Vector2(0.758721, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -11.2022, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_5m0ao"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
 
 [node name="Player" type="CharacterBody2D" groups=["Player"]]
 collision_layer = 2
@@ -66,11 +143,32 @@ target_position = Vector2(0, 18)
 wait_time = 0.05
 one_shot = true
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_md2vi")
+}
+autoplay = "idle"
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+position = Vector2(0, 12)
+emitting = false
+lifetime = 0.4
+explosiveness = 0.25
+randomness = 1.0
+gravity = Vector2(0, -50)
+angular_velocity_min = -180.0
+angular_velocity_max = 180.0
+scale_amount_min = 2.0
+scale_amount_max = 8.0
+scale_amount_curve = SubResource("Curve_17qq1")
+color_ramp = SubResource("Gradient_5m0ao")
+
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("1_tth6j")
 flip_h = true
 hframes = 9
 vframes = 3
+frame = 1
 
 [connection signal="area_entered" from="HurtBox" to="." method="_on_hurt_box_area_entered"]
 [connection signal="timeout" from="CoyoteTimer" to="." method="_on_timer_timeout"]
