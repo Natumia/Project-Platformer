@@ -41,10 +41,16 @@ position = Vector2(-9, 0)
 tile_map_data = PackedByteArray("AAAAAAEAAQADAAMAAAABAAIAAQADAAMAAAACAAcAAQADAAEAAAADAAgAAQACAAEAAAAEAAgAAQACAAEAAAAFAAgAAQACAAEAAAAGAAgAAQACAAEAAAAHAAgAAQACAAEAABAIAAgAAQACAAEAABAJAAgAAQACAAEAAAAKAAgAAQACAAEAAAABAAYAAQADAAYAAAABAAUAAQABAAYAABABAAQAAQADAAYAAAABAAMAAQABAAYAABAMAAcAAQADAAEAAAALAAcAAQABAAEAAAANAAgAAQACAAEAAAAOAAgAAQACAAEAAAAPAAgAAQACAAEAABAQAAgAAQACAAEAAAATAAcAAQACAAEAAAASAAcAAQABAAEAAAAUAAcAAQACAAEAAAAVAAcAAQACAAEAAAAWAAcAAQACAAEAABAXAAcAAQACAAEAAAAYAAcAAQACAAEAAAARAAgAAQACAAEAAAALAAgAAQAFAAEAAAAMAAgAAQAEAAEAAAACAAgAAQAEAAEAAAABAAcAAQAEAAEAAAAAAAIAAQAEAAEAAAASAAgAAQAFAAEAAAABAAgAAQACAAYAAAAAAAgAAQACAAYAABAAAAYAAQACAAYAAAAAAAMAAQACAAYAABAAAAQAAQACAAYAAAAUAAgAAQACAAYAABAXAAgAAQACAAYAAAATAAgAAQAEAAUAABAWAAgAAQACAAYAABAVAAgAAQAEAAUAABAYAAgAAQAEAAUAAAAAAAcAAQAEAAUAAAAAAAUAAQAEAAUAABAMAAYAAQAIAAQAAAAJAAcAAQAFAAYAAAAIAAcAAQAEAAYAABACAAYAAQAEAAYAABAWAAYAAQAEAAYAAAATAAYAAQAEAAYAABAEAAcAAQAEAAYAAAAOAAcAAQAFAAYAAAA=")
 tile_set = ExtResource("2_4khdr")
 
-[node name="Enemies" type="Node2D" parent="."]
+[node name="Collectibles" type="Node2D" parent="."]
 
-[node name="PacingEnemy" parent="Enemies" instance=ExtResource("3_xm6iw")]
-position = Vector2(297, 135)
+[node name="Coin" parent="Collectibles" instance=ExtResource("5_kufev")]
+position = Vector2(135, 99)
+
+[node name="Coin2" parent="Collectibles" instance=ExtResource("5_kufev")]
+position = Vector2(162, 99)
+
+[node name="Diamond" parent="Collectibles" instance=ExtResource("6_ibcah")]
+position = Vector2(270, 117)
 
 [node name="Blocks" type="Node2D" parent="."]
 
@@ -57,13 +63,7 @@ position = Vector2(270, 81)
 [node name="Block3" parent="Blocks" instance=ExtResource("4_fihoh")]
 position = Vector2(288, 81)
 
-[node name="Collectibles" type="Node2D" parent="."]
+[node name="Enemies" type="Node2D" parent="."]
 
-[node name="Coin" parent="Collectibles" instance=ExtResource("5_kufev")]
-position = Vector2(135, 99)
-
-[node name="Coin2" parent="Collectibles" instance=ExtResource("5_kufev")]
-position = Vector2(162, 99)
-
-[node name="Diamond" parent="Collectibles" instance=ExtResource("6_ibcah")]
-position = Vector2(270, 117)
+[node name="PacingEnemy" parent="Enemies" instance=ExtResource("3_xm6iw")]
+position = Vector2(297, 135)

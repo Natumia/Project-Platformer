@@ -33,9 +33,9 @@ func editor_build() -> void:
 	editor_set_collision(checkpoint_area)
 	
 	editor_spawn_node(TileMapLayer.new(), "TileMapLayer")
-	editor_spawn_node(Node2D.new(), "Enemies")
-	editor_spawn_node(Node2D.new(), "Blocks")
 	editor_spawn_node(Node2D.new(), "Collectibles")
+	editor_spawn_node(Node2D.new(), "Blocks")
+	editor_spawn_node(Node2D.new(), "Enemies")
 	
 	editor_initialized = true
 

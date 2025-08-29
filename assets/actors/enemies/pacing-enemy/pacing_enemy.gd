@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 @onready var ray_cast_2d: RayCast2D = $RayCast2D
+@onready var sprite_2d: Sprite2D = $Sprite2D
 
 const GRAVITY: float = 200.0
 
@@ -12,8 +13,18 @@ func _physics_process(_delta: float) -> void:
 		flip_movement()
 	
 	velocity.x = speed * direction_axis
+	
+	apply_sprite_flip()
 	apply_gravity()
 	move_and_slide()
+
+
+func apply_sprite_flip() -> void:
+	if velocity.x != 0.0:
+		if velocity.x > 0:
+			sprite_2d.flip_h = true
+		else:
+			sprite_2d.flip_h = false
 
 
 func apply_gravity() -> void:
