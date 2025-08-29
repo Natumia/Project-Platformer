@@ -7,7 +7,7 @@
 [ext_resource type="Script" uid="uid://dmqg3j7xpe8mh" path="res://system/classes/hurt_box.gd" id="3_qrqt7"]
 [ext_resource type="Script" uid="uid://d21ton4ha5n8m" path="res://system/classes/hit_box.gd" id="4_hkvwg"]
 [ext_resource type="AudioStream" uid="uid://t1usffsukyn0" path="res://assets/actors/player/Hit_14.wav" id="4_w3rvc"]
-[ext_resource type="Script" uid="uid://dwrsoo55knv8x" path="res://system/classes/sound_player.gd" id="6_tydld"]
+[ext_resource type="Script" path="res://system/classes/sound_player.gd" id="6_tydld"]
 [ext_resource type="AudioStream" uid="uid://do8bvfjedmn3f" path="res://assets/actors/player/Power_down_2.wav" id="8_w3rvc"]
 [ext_resource type="AudioStream" uid="uid://was1xgkvhp1s" path="res://assets/actors/player/Power_up_9.wav" id="9_w3rvc"]
 
