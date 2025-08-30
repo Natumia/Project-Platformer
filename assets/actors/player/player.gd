@@ -102,6 +102,7 @@ func _on_hurt_box_area_entered(area: Area2D) -> void:
 	if area is Collectible:
 		if area is HealBox:
 			health.current_health += area.amount
+			print_rich("[color=green]Healed player![/color]")
 		area.collect()
 		return
 	
