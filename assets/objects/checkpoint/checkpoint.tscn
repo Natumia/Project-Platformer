@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://bl3ncjelml6kr" path="res://scenes/tile-map/tilemap_packed.png" id="1_3c6bk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hu8fv"]
-size = Vector2(18, 36)
+size = Vector2(18, 28)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_oq6b0"]
 atlas = ExtResource("1_3c6bk")
@@ -27,21 +27,21 @@ animations = [{
 "speed": 2.0
 }]
 
-[node name="CheckpointArea" type="Area2D"]
+[node name="Checkpoint" type="Area2D"]
 collision_layer = 0
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, 9)
 shape = SubResource("RectangleShape2D_hu8fv")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -5)
 sprite_frames = SubResource("SpriteFrames_wtu7t")
 autoplay = "default"
 frame_progress = 0.589014
 
 [node name="SpriteBottom" type="Sprite2D" parent="."]
-position = Vector2(0, 18)
+position = Vector2(0, 9)
 texture = ExtResource("1_3c6bk")
 region_enabled = true
-region_rect = Rect2(198, 108, 18, 18)
+region_rect = Rect2(198, 116, 18, 10)

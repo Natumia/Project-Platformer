@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://cawt6y88h3lr8"
-path="res://.godot/imported/Repeating Scifi Beam_2.wav-a4b68210ccdfb3d2402bf348c46fb736.sample"
+path="res://.godot/imported/Repeating Scifi Beam_2.wav-9d48a3a1c916d9da788887d2973e4c31.sample"
 
 [deps]
 
-source_file="res://system/Repeating Scifi Beam_2.wav"
-dest_files=["res://.godot/imported/Repeating Scifi Beam_2.wav-a4b68210ccdfb3d2402bf348c46fb736.sample"]
+source_file="res://assets/objects/finish-flag/Repeating Scifi Beam_2.wav"
+dest_files=["res://.godot/imported/Repeating Scifi Beam_2.wav-9d48a3a1c916d9da788887d2973e4c31.sample"]
 
 [params]
 

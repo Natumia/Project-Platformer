@@ -4,8 +4,9 @@ class_name MapController
 
 const PLAYER = preload("res://assets/actors/player/player.tscn")
 const CHECKPOINT_SOUND = preload("res://assets/objects/checkpoint/Power_up_22.wav")
-const CLEAR_FANFARE = preload("res://system/Repeating Scifi Beam_2.wav")
 const CHECKPOINT = preload("res://assets/objects/checkpoint/checkpoint.tscn")
+const CLEAR_FANFARE = preload("res://assets/objects/finish-flag/Repeating Scifi Beam_2.wav")
+const FINISH_FLAG = preload("res://assets/objects/finish-flag/finish_flag.tscn")
 
 @export var editor_initialized: bool = false # BUG: I want this to not be an export. It shouldn't be an option.
 
@@ -14,7 +15,7 @@ var current_player: CharacterBody2D = null
 @export var next_level: PackedScene
 @export var respawn_point: Marker2D
 
-@export var level_clear_area: Area2D
+@export var finish_flag: Area2D
 @export var death_area: Area2D
 
 @export var checkpoint: Area2D
@@ -29,8 +30,9 @@ func editor_build() -> void:
 	death_area = editor_spawn_node(Area2D.new(), "DeathArea")
 	editor_set_collision(death_area)
 	
-	level_clear_area = editor_spawn_node(Area2D.new(), "ClearArea")
-	editor_set_collision(level_clear_area)
+	finish_flag = FINISH_FLAG.instantiate()
+	editor_spawn_node(finish_flag, "Checkpoint")
+	editor_set_collision(finish_flag)
 	
 	checkpoint = CHECKPOINT.instantiate()
 	editor_spawn_node(checkpoint, "Checkpoint")
@@ -76,8 +78,8 @@ func _ready() -> void:
 		if checkpoint:
 			checkpoint.body_entered.connect(obtain_checkpoint)
 		
-		if level_clear_area:
-			level_clear_area.body_entered.connect(clear_level)
+		if finish_flag:
+			finish_flag.body_entered.connect(clear_level)
 
 
 func respawn_player() -> void:
@@ -125,11 +127,17 @@ func clear_level(_body) -> void:
 		printerr("No next level selected.")
 		return
 	
+	print_rich("[color=aqua]Level cleared![/color]")
+	
 	var sound_effect = AudioStreamPlayer.new()
 	sound_effect.set_stream(CLEAR_FANFARE)
 	sound_effect.finished.connect(sound_effect.queue_free)
 	get_tree().get_root().add_child(sound_effect)
+	finish_flag.get_node("AnimatedSprite2D").speed_scale = 3.5
+	finish_flag.get_node("AnimatedSprite2D2").speed_scale = 3.5
 	sound_effect.play()
+	
+	await get_tree().create_timer(0.5).timeout
 	
 	# NOTE: Hacky but I don't care lmao, It serves its purpose
 	await UserInterface.fade_out()
