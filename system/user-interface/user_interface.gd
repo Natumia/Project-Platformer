@@ -21,6 +21,8 @@ func _ready() -> void:
 
 func update_health(amount) -> void:
 	full_hearts.size.x = amount * 18
+	pulse_ui_element(full_hearts)
+	pulse_ui_element(empty_hearts)
 
 
 func update_score() -> void:
@@ -30,6 +32,7 @@ func update_score() -> void:
 		var number = TextureRect.new()
 		score_container.add_child(number)
 		number.texture = load(path + i + ".png")
+	pulse_ui_element(score_container)
 
 
 func fade_in() -> void:
@@ -42,3 +45,14 @@ func fade_out() -> void:
 	var tween = create_tween()
 	tween.tween_property(color_rect, "color", Color.BLACK, 0.25)
 	await tween.finished
+
+
+func pulse_ui_element(control_node: Control) -> void:
+	var tween = create_tween()
+	tween.set_trans(Tween.TRANS_SINE) # Use a sine transition for smooth pulsing
+	tween.set_ease(Tween.EASE_IN_OUT) # Ease in and out for a natural feel
+
+	# Scale up
+	tween.tween_property(control_node, "scale", Vector2(1.08, 1.08), 0.06) # Scale to 120% in 0.5 seconds
+	# Scale down
+	tween.tween_property(control_node, "scale", Vector2(1.0, 1.0), 0.06) # Scale back to 100% in 0.5 seconds

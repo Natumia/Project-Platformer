@@ -133,8 +133,8 @@ func clear_level(_body) -> void:
 	sound_effect.set_stream(CLEAR_FANFARE)
 	sound_effect.finished.connect(sound_effect.queue_free)
 	get_tree().get_root().add_child(sound_effect)
-	finish_flag.get_node("AnimatedSprite2D").speed_scale = 3.5
-	finish_flag.get_node("AnimatedSprite2D2").speed_scale = 3.5
+	finish_flag.get_node("AnimatedSprite2D").speed_scale = 4.5
+	finish_flag.get_node("AnimatedSprite2D2").speed_scale = 4.5
 	sound_effect.play()
 	
 	await get_tree().create_timer(0.5).timeout
