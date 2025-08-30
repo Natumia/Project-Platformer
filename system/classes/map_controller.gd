@@ -114,6 +114,7 @@ func obtain_checkpoint(_body) -> void:
 		var sound_effect = AudioStreamPlayer.new()
 		sound_effect.set_stream(CHECKPOINT_SOUND)
 		sound_effect.finished.connect(sound_effect.queue_free)
+		sound_effect.volume_linear = 0.1
 		get_tree().get_root().add_child(sound_effect)
 		checkpoint.get_node("AnimatedSprite2D").speed_scale = 3.5
 		sound_effect.play()
@@ -132,6 +133,7 @@ func clear_level(_body) -> void:
 	var sound_effect = AudioStreamPlayer.new()
 	sound_effect.set_stream(CLEAR_FANFARE)
 	sound_effect.finished.connect(sound_effect.queue_free)
+	sound_effect.volume_linear = 0.2
 	get_tree().get_root().add_child(sound_effect)
 	finish_flag.get_node("AnimatedSprite2D").speed_scale = 4.5
 	finish_flag.get_node("AnimatedSprite2D2").speed_scale = 4.5

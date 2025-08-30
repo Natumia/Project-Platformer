@@ -30,6 +30,7 @@ metadata/_custom_type_script = "uid://ca7voo6ig3jpa"
 [node name="SoundPlayer" type="Node" parent="."]
 script = ExtResource("4_f0ux6")
 loaded_sounds = Array[AudioStream]([ExtResource("5_f0ux6")])
+volume = 0.2
 
 [connection signal="collecting" from="." to="Destructible" method="destroy_asset"]
 [connection signal="collecting" from="." to="SoundPlayer" method="play_sound" binds= [0]]
