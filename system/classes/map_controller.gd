@@ -4,6 +4,7 @@ class_name MapController
 
 const PLAYER = preload("res://assets/actors/player/player.tscn")
 const CHECKPOINT_SOUND = preload("res://assets/objects/checkpoint/Power_up_22.wav")
+const CLEAR_FANFARE = preload("res://system/Repeating Scifi Beam_2.wav")
 const CHECKPOINT = preload("res://assets/objects/checkpoint/checkpoint.tscn")
 
 @export var editor_initialized: bool = false # BUG: I want this to not be an export. It shouldn't be an option.
@@ -124,12 +125,18 @@ func clear_level(_body) -> void:
 		printerr("No next level selected.")
 		return
 	
+	var sound_effect = AudioStreamPlayer.new()
+	sound_effect.set_stream(CLEAR_FANFARE)
+	sound_effect.finished.connect(sound_effect.queue_free)
+	get_tree().get_root().add_child(sound_effect)
+	sound_effect.play()
+	
 	# NOTE: Hacky but I don't care lmao, It serves its purpose
-	current_player.can_input = false
 	await UserInterface.fade_out()
 	get_tree().change_scene_to_packed(next_level)
-	await UserInterface.fade_in()
 	current_player.can_input = false
+	await UserInterface.fade_in()
+	current_player.can_input = true
 
 
 func death_area_respawn(_body) -> void:
