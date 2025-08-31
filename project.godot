@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 TouchButtons="*res://system/touch-compatibility/touch_buttons.tscn"
 UserInterface="*res://system/user-interface/user_interface.tscn"
+MusicPlayer="*res://system/music/music_player.gd"
 
 [display]
 

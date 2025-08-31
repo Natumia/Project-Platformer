@@ -12,6 +12,9 @@ const FINISH_FLAG = preload("res://assets/objects/finish-flag/finish_flag.tscn")
 
 var current_player: CharacterBody2D = null
 
+@export var level_bgm: AudioStream
+@export_range(0.0, 1.0, 0.01) var bgm_volume: float = 1.0
+
 @export var next_level: PackedScene
 @export var respawn_point: Marker2D
 
@@ -66,6 +69,7 @@ func _ready() -> void:
 		
 		editor_build()
 	else:
+		MusicPlayer.play_song(level_bgm, bgm_volume)
 		current_player = get_tree().get_first_node_in_group("Player")
 		if current_player:
 			current_player.player_died.connect(respawn_player) # TODO: Replace with a respawn signal from death anim

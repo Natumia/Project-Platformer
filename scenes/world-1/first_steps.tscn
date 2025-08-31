@@ -1,9 +1,10 @@
-[gd_scene load_steps=10 format=4 uid="uid://bpo3lnclmu6y2"]
+[gd_scene load_steps=11 format=4 uid="uid://bpo3lnclmu6y2"]
 
 [ext_resource type="Script" uid="uid://bi281h6bbeffd" path="res://system/classes/map_controller.gd" id="1_51pnj"]
 [ext_resource type="TileSet" uid="uid://ctynewv737o6p" path="res://scenes/tile-map/default.tres" id="2_4khdr"]
 [ext_resource type="PackedScene" uid="uid://bqr1yamdrdpny" path="res://assets/objects/checkpoint/checkpoint.tscn" id="2_fqubi"]
 [ext_resource type="PackedScene" uid="uid://cr1qcenavddp1" path="res://scenes/debug_world.tscn" id="2_hu8fv"]
+[ext_resource type="AudioStream" uid="uid://bl5fkh5wbvbob" path="res://system/music/world_1.ogg" id="2_j1b8u"]
 [ext_resource type="PackedScene" uid="uid://dxh1j0k0n0h8t" path="res://assets/objects/finish-flag/finish_flag.tscn" id="3_oq6b0"]
 [ext_resource type="PackedScene" uid="uid://da1vewukfedg8" path="res://assets/actors/enemies/pacing-enemy/pacing-enemy.tscn" id="3_xm6iw"]
 [ext_resource type="PackedScene" uid="uid://drwhu2lwxmc6b" path="res://assets/objects/blocks/breakable_block.tscn" id="4_fihoh"]
@@ -13,6 +14,8 @@
 [node name="FirstSteps" type="Node2D" node_paths=PackedStringArray("respawn_point", "finish_flag", "death_area", "checkpoint", "camera")]
 script = ExtResource("1_51pnj")
 editor_initialized = true
+level_bgm = ExtResource("2_j1b8u")
+bgm_volume = 0.15
 next_level = ExtResource("2_hu8fv")
 respawn_point = NodePath("RespawnPoint")
 finish_flag = NodePath("FinishFlag")

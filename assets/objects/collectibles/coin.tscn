@@ -81,7 +81,7 @@ score_gained = 100.0
 [node name="SoundPlayer" type="Node" parent="."]
 script = ExtResource("5_c7gvl")
 loaded_sounds = Array[AudioStream]([ExtResource("6_c7gvl")])
-volume = 0.2
+volume = 0.1
 metadata/_custom_type_script = "uid://dwrsoo55knv8x"
 
 [connection signal="collecting" from="." to="Score" method="gain_score"]
