@@ -31,11 +31,11 @@ metadata/_custom_type_script = "uid://ca7voo6ig3jpa"
 [node name="Score" type="Node" parent="."]
 script = ExtResource("4_e5uhi")
 score_gained = 500.0
-metadata/_custom_type_script = "uid://bf2f64u34exn7"
 
 [node name="SoundPlayer" type="Node" parent="."]
 script = ExtResource("5_qikpp")
 loaded_sounds = Array[AudioStream]([ExtResource("6_orday")])
+volume = 0.45
 metadata/_custom_type_script = "uid://dwrsoo55knv8x"
 
 [connection signal="collecting" from="." to="Score" method="gain_score"]

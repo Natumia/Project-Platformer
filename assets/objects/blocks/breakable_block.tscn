@@ -46,16 +46,15 @@ metadata/_custom_type_script = "uid://ca7voo6ig3jpa"
 script = ExtResource("5_hvnga")
 destructible = NodePath("../Destructible")
 effect_scene = ExtResource("6_3tdae")
-metadata/_custom_type_script = "uid://ctc8vx1hu8y1b"
 
 [node name="Score" type="Node" parent="." node_paths=PackedStringArray("destructible")]
 script = ExtResource("4_70yqx")
 destructible = NodePath("../Destructible")
-metadata/_custom_type_script = "uid://bf2f64u34exn7"
 
 [node name="SoundPlayer" type="Node" parent="."]
 script = ExtResource("7_npv74")
 loaded_sounds = Array[AudioStream]([ExtResource("8_yj67p")])
+volume = 0.3
 metadata/_custom_type_script = "uid://dwrsoo55knv8x"
 
 [connection signal="destroying_object" from="Destructible" to="SoundPlayer" method="play_sound" binds= [0]]

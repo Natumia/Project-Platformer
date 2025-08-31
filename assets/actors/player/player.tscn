@@ -339,6 +339,7 @@ can_input = true
 [node name="SoundPlayer" type="Node" parent="."]
 script = ExtResource("6_tydld")
 loaded_sounds = Array[AudioStream]([ExtResource("3_17qq1"), ExtResource("4_w3rvc")])
+volume = 0.1
 
 [node name="Health" type="Node" parent="." node_paths=PackedStringArray("hurt_box")]
 script = ExtResource("2_dbetb")
@@ -406,6 +407,7 @@ vframes = 3
 frame = 1
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+volume_db = -20.0
 
 [connection signal="health_empty" from="Health" to="." method="play_death_animation"]
 [connection signal="area_entered" from="HurtBox" to="." method="_on_hurt_box_area_entered"]

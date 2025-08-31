@@ -12,6 +12,9 @@ const FINISH_FLAG = preload("res://assets/objects/finish-flag/finish_flag.tscn")
 
 var current_player: CharacterBody2D = null
 
+@export var level_bgm: AudioStream
+@export_range(0.0, 1.0, 0.01) var bgm_volume: float = 1.0
+
 @export var next_level: PackedScene
 @export var respawn_point: Marker2D
 
@@ -66,6 +69,7 @@ func _ready() -> void:
 		
 		editor_build()
 	else:
+		MusicPlayer.play_song(level_bgm, bgm_volume)
 		current_player = get_tree().get_first_node_in_group("Player")
 		if current_player:
 			current_player.player_died.connect(respawn_player) # TODO: Replace with a respawn signal from death anim
@@ -114,6 +118,7 @@ func obtain_checkpoint(_body) -> void:
 		var sound_effect = AudioStreamPlayer.new()
 		sound_effect.set_stream(CHECKPOINT_SOUND)
 		sound_effect.finished.connect(sound_effect.queue_free)
+		sound_effect.volume_linear = 0.1
 		get_tree().get_root().add_child(sound_effect)
 		checkpoint.get_node("AnimatedSprite2D").speed_scale = 3.5
 		sound_effect.play()
@@ -132,6 +137,7 @@ func clear_level(_body) -> void:
 	var sound_effect = AudioStreamPlayer.new()
 	sound_effect.set_stream(CLEAR_FANFARE)
 	sound_effect.finished.connect(sound_effect.queue_free)
+	sound_effect.volume_linear = 0.15
 	get_tree().get_root().add_child(sound_effect)
 	finish_flag.get_node("AnimatedSprite2D").speed_scale = 4.5
 	finish_flag.get_node("AnimatedSprite2D2").speed_scale = 4.5
