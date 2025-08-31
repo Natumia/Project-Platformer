@@ -1,0 +1,36 @@
+[gd_scene load_steps=7 format=3 uid="uid://5x7e2bxu4m43"]
+
+[ext_resource type="Script" path="res://assets/objects/collectibles/heal_box.gd" id="1_setlo"]
+[ext_resource type="Texture2D" uid="uid://bl3ncjelml6kr" path="res://scenes/tile-map/tilemap_packed.png" id="2_56a58"]
+[ext_resource type="Script" uid="uid://ca7voo6ig3jpa" path="res://system/components/destructible.gd" id="3_f0ux6"]
+[ext_resource type="Script" uid="uid://dwrsoo55knv8x" path="res://system/classes/sound_player.gd" id="4_f0ux6"]
+[ext_resource type="AudioStream" uid="uid://b2i0c81o5cs7k" path="res://assets/objects/collectibles/Power_up_3.wav" id="5_f0ux6"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_efnev"]
+radius = 6.0
+
+[node name="Heal" type="Area2D"]
+collision_mask = 0
+script = ExtResource("1_setlo")
+metadata/_custom_type_script = "uid://d5bslsaa1efp"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_efnev")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_56a58")
+region_enabled = true
+region_rect = Rect2(72, 36, 18, 18)
+
+[node name="Destructible" type="Node" parent="." node_paths=PackedStringArray("parent_node")]
+script = ExtResource("3_f0ux6")
+parent_node = NodePath("..")
+metadata/_custom_type_script = "uid://ca7voo6ig3jpa"
+
+[node name="SoundPlayer" type="Node" parent="."]
+script = ExtResource("4_f0ux6")
+loaded_sounds = Array[AudioStream]([ExtResource("5_f0ux6")])
+volume = 0.2
+
+[connection signal="collecting" from="." to="Destructible" method="destroy_asset"]
+[connection signal="collecting" from="." to="SoundPlayer" method="play_sound" binds= [0]]

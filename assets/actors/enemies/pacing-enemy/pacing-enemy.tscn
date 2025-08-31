@@ -1,0 +1,88 @@
+[gd_scene load_steps=9 format=3 uid="uid://da1vewukfedg8"]
+
+[ext_resource type="Script" uid="uid://dljxv43yejokr" path="res://assets/actors/enemies/pacing-enemy/pacing_enemy.gd" id="1_j3jqh"]
+[ext_resource type="Texture2D" uid="uid://cswtgkl0f3h70" path="res://assets/tilemap-characters_packed.png" id="1_n2jkq"]
+[ext_resource type="Script" uid="uid://d21ton4ha5n8m" path="res://system/classes/hit_box.gd" id="2_n4hxe"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n4hxe"]
+size = Vector2(8.00003, 9.00001)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j3jqh"]
+size = Vector2(15, 12)
+
+[sub_resource type="Animation" id="Animation_dtlhq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Animation_j3jqh"]
+resource_name = "run"
+length = 0.3
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [1, 0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dtlhq"]
+_data = {
+&"RESET": SubResource("Animation_dtlhq"),
+&"run": SubResource("Animation_j3jqh")
+}
+
+[node name="PacingEnemy" type="CharacterBody2D"]
+script = ExtResource("1_j3jqh")
+direction_axis = -1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0.499972, 4.99999)
+rotation = -1.57079
+shape = SubResource("RectangleShape2D_n4hxe")
+
+[node name="HitBox" type="Area2D" parent="."]
+script = ExtResource("2_n4hxe")
+metadata/_custom_type_script = "uid://d21ton4ha5n8m"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
+position = Vector2(0.5, 3)
+shape = SubResource("RectangleShape2D_j3jqh")
+debug_color = Color(0.909255, 0.298608, 0, 0.42)
+
+[node name="RayCast2D" type="RayCast2D" parent="."]
+target_position = Vector2(-7, 0)
+collision_mask = 5
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(0.5, 2.5)
+scale = Vector2(0.75, 0.65)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_n2jkq")
+hframes = 3
+frame = 1
+region_enabled = true
+region_rect = Rect2(0, 54, 72, 18)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_dtlhq")
+}
+autoplay = "run"

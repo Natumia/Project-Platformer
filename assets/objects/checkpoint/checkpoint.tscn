@@ -1,0 +1,47 @@
+[gd_scene load_steps=6 format=3 uid="uid://bqr1yamdrdpny"]
+
+[ext_resource type="Texture2D" uid="uid://bl3ncjelml6kr" path="res://scenes/tile-map/tilemap_packed.png" id="1_3c6bk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hu8fv"]
+size = Vector2(18, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oq6b0"]
+atlas = ExtResource("1_3c6bk")
+region = Rect2(198, 90, 18, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j1b8u"]
+atlas = ExtResource("1_3c6bk")
+region = Rect2(216, 90, 18, 18)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wtu7t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oq6b0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j1b8u")
+}],
+"loop": true,
+"name": &"default",
+"speed": 2.0
+}]
+
+[node name="Checkpoint" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_hu8fv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -5)
+sprite_frames = SubResource("SpriteFrames_wtu7t")
+autoplay = "default"
+frame_progress = 0.589014
+
+[node name="SpriteBottom" type="Sprite2D" parent="."]
+position = Vector2(0, 9)
+texture = ExtResource("1_3c6bk")
+region_enabled = true
+region_rect = Rect2(198, 116, 18, 10)

@@ -1,0 +1,139 @@
+[gd_scene load_steps=15 format=4 uid="uid://cr1qcenavddp1"]
+
+[ext_resource type="PackedScene" uid="uid://cvkjk6ousekyg" path="res://assets/actors/player/player.tscn" id="1_30j8x"]
+[ext_resource type="Script" uid="uid://bi281h6bbeffd" path="res://system/classes/map_controller.gd" id="1_h81ej"]
+[ext_resource type="TileSet" uid="uid://ctynewv737o6p" path="res://scenes/tile-map/default.tres" id="2_offal"]
+[ext_resource type="Texture2D" uid="uid://dso0kt8kbagfl" path="res://scenes/tile-map/tilemap-backgrounds_packed.png" id="3_40013"]
+[ext_resource type="PackedScene" uid="uid://bq5gxrcicqssd" path="res://assets/objects/spike/spike.tscn" id="4_hxayq"]
+[ext_resource type="PackedScene" uid="uid://drwhu2lwxmc6b" path="res://assets/objects/blocks/breakable_block.tscn" id="5_s022s"]
+[ext_resource type="PackedScene" uid="uid://imxf341qm6g5" path="res://assets/objects/collectibles/coin.tscn" id="6_pvckr"]
+[ext_resource type="PackedScene" uid="uid://drgpbiagkdx1q" path="res://assets/objects/collectibles/diamond.tscn" id="7_r3mtp"]
+[ext_resource type="PackedScene" uid="uid://bghkhj5er6c7q" path="res://assets/actors/enemies/floating-enemy/floating_enemy.tscn" id="8_t4mmd"]
+[ext_resource type="PackedScene" uid="uid://da1vewukfedg8" path="res://assets/actors/enemies/pacing-enemy/pacing-enemy.tscn" id="9_kn4n7"]
+[ext_resource type="PackedScene" uid="uid://b65h40pdar313" path="res://assets/actors/enemies/jumping_enemy/jumping_enemy.tscn" id="10_domb4"]
+[ext_resource type="PackedScene" uid="uid://c6pulgih6tvtg" path="res://assets/actors/enemies/flying-enemy/flying_enemy.tscn" id="11_1s1fw"]
+[ext_resource type="PackedScene" uid="uid://5x7e2bxu4m43" path="res://assets/objects/collectibles/heal.tscn" id="12_hj4c3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h81ej"]
+
+[node name="DebugWorld" type="Node2D" node_paths=PackedStringArray("camera", "respawn_point", "level_clear_area", "checkpoint_area")]
+script = ExtResource("1_h81ej")
+camera = NodePath("Camera2D")
+respawn_point = NodePath("Respawn")
+level_clear_area = NodePath("FinishLevel")
+checkpoint_area = NodePath("Checkpoint")
+metadata/_custom_type_script = "uid://bi281h6bbeffd"
+
+[node name="Checkpoint" type="Area2D" parent="."]
+position = Vector2(180, 90)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoint"]
+shape = SubResource("RectangleShape2D_h81ej")
+
+[node name="FinishLevel" type="Area2D" parent="."]
+position = Vector2(360, 72)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FinishLevel"]
+shape = SubResource("RectangleShape2D_h81ej")
+
+[node name="Respawn" type="Marker2D" parent="."]
+position = Vector2(63, 72)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(63, 72)
+limit_bottom = 160
+position_smoothing_speed = 1.0
+
+[node name="Parallax2D" type="Parallax2D" parent="."]
+repeat_size = Vector2(96, 0)
+repeat_times = 3
+limit_begin = Vector2(0, 0)
+limit_end = Vector2(320, 160)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D"]
+texture_repeat = 2
+position = Vector2(144, 72)
+scale = Vector2(2, 2)
+texture = ExtResource("3_40013")
+region_enabled = true
+region_rect = Rect2(144, 0, 48, 72)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAACAAYAAQABAAcAAAADAAYAAQACAAcAAAAEAAYAAQACAAcAAAAFAAYAAQACAAcAAAAGAAYAAQACAAcAAAAHAAcAAQABAAcAAAAHAAYAAQAFAAAAAAAHAAUAAQACAAEAAAAGAAUAAQACAAEAAAAFAAUAAQACAAEAAAAEAAUAAQACAAEAAAADAAUAAQACAAEAAAACAAUAAQABAAEAAAAIAAUAAQADAAEAAAAIAAYAAQAEAAEAAAAJAAYAAQACAAEAAAAKAAYAAQACAAEAAAALAAYAAQACAAEAAAAMAAYAAQADAAEAAAAMAAcAAQADAAcAAAALAAcAAQACAAcAAAAKAAcAAQACAAcAAAAJAAcAAQACAAcAAAAIAAcAAQACAAcAAAAHAAQAAQAHAAQAAAARAAUAAQABAAEAAAASAAUAAQACAAEAAAATAAUAAQACAAEAAAAUAAUAAQACAAEAAAAVAAUAAQACAAEAAAAGAAIAAQAGAAcAAAAFAAIAAQAGAAcAAAACAAIAAQABAAAAAAADAAIAAQACAAAAAAAEAAIAAQADAAAAAAADAAEAAQAEAAYAAAALAAUAAQAFAAYAAAAKAAUAAQAEAAYAABARAAYAAQABAAcAAAATAAcAAQABAAcAAAAUAAgAAQABAAYAAAAVAAgAAQACAAYAAAATAAYAAQAFAAAAAAAUAAcAAQAFAAAAAAASAAYAAQACAAcAAAAUAAYAAQAEAAUAAAAVAAcAAQAEAAUAABAVAAYAAQACAAYAAAAWAAUAAQADAAEAAAAXAAYAAQADAAEAAAAYAAcAAQACAAEAAAAZAAcAAQACAAEAAAAaAAcAAQACAAEAAAAbAAcAAQACAAEAAAAcAAcAAQACAAEAAAAcAAgAAQACAAYAACAbAAgAAQACAAYAAAAaAAgAAQAEAAUAAAAZAAgAAQAEAAUAABAYAAgAAQAEAAUAAAAXAAgAAQACAAYAABAWAAgAAQAEAAUAAAAXAAcAAQAEAAEAAAAWAAcAAQACAAYAAAAWAAYAAQAEAAEAAAATAAQAAQAFAAYAAAAVAAQAAQAEAAYAABAXAAUAAQAEAAYAABAaAAYAAQAFAAYAABAbAAYAAQAFAAYAAAAdAAYAAQABAAEAAAAfAAUAAQABAAEAAAAgAAUAAQACAAEAAAAeAAYAAQACAAEAAAAdAAcAAQAFAAEAAAAfAAYAAQAFAAEAAAAfAAcAAQACAAYAACAgAAgAAQACAAYAAAAfAAgAAQAEAAUAACAgAAYAAQAEAAUAAAAeAAcAAQACAAYAAAAdAAgAAQAEAAUAACAeAAgAAQACAAYAACAgAAcAAQACAAYAAAA=")
+tile_set = ExtResource("2_offal")
+
+[node name="Player" parent="." instance=ExtResource("1_30j8x")]
+position = Vector2(63, 72)
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Player"]
+remote_path = NodePath("../../Camera2D")
+
+[node name="Spike" parent="." instance=ExtResource("4_hxayq")]
+position = Vector2(612, 81)
+
+[node name="Spike2" parent="." instance=ExtResource("4_hxayq")]
+position = Vector2(594, 81)
+
+[node name="Spike3" parent="." instance=ExtResource("4_hxayq")]
+position = Vector2(576, 81)
+
+[node name="Block" parent="." instance=ExtResource("5_s022s")]
+position = Vector2(135, 45)
+
+[node name="Block2" parent="." instance=ExtResource("5_s022s")]
+position = Vector2(360, 45)
+
+[node name="Block3" parent="." instance=ExtResource("5_s022s")]
+position = Vector2(378, 45)
+
+[node name="Block4" parent="." instance=ExtResource("5_s022s")]
+position = Vector2(342, 45)
+
+[node name="Coin" parent="." instance=ExtResource("6_pvckr")]
+position = Vector2(216, 63)
+
+[node name="Coin2" parent="." instance=ExtResource("6_pvckr")]
+position = Vector2(315, 63)
+
+[node name="Coin3" parent="." instance=ExtResource("6_pvckr")]
+position = Vector2(414, 54)
+
+[node name="Coin4" parent="." instance=ExtResource("7_r3mtp")]
+position = Vector2(351, 0)
+
+[node name="Coin5" parent="." instance=ExtResource("7_r3mtp")]
+position = Vector2(63, 0)
+
+[node name="FloatingEnemy" parent="." instance=ExtResource("8_t4mmd")]
+position = Vector2(108, 18)
+
+[node name="Marker2D" type="Marker2D" parent="FloatingEnemy"]
+position = Vector2(0, -72)
+
+[node name="PacingEnemy" parent="." instance=ExtResource("9_kn4n7")]
+position = Vector2(225, 99)
+
+[node name="PacingEnemy2" parent="." instance=ExtResource("9_kn4n7")]
+position = Vector2(513, 117)
+
+[node name="JumpingEnemy" parent="." instance=ExtResource("10_domb4")]
+position = Vector2(252, 198)
+
+[node name="JumpingEnemy2" parent="." instance=ExtResource("10_domb4")]
+position = Vector2(288, 180)
+
+[node name="FlyingEnemy" parent="." instance=ExtResource("11_1s1fw")]
+position = Vector2(621, 27)
+
+[node name="FlyingEnemy2" parent="." instance=ExtResource("11_1s1fw")]
+position = Vector2(657, 54)
+
+[node name="Heal" parent="." instance=ExtResource("12_hj4c3")]
+position = Vector2(477, 90)
+
+[node name="Heal2" parent="." instance=ExtResource("12_hj4c3")]
+position = Vector2(270, 63)

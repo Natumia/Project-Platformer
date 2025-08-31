@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://bghkhj5er6c7q"]
+
+[ext_resource type="Script" uid="uid://b6ja3p1re5vyt" path="res://assets/actors/enemies/floating-enemy/floating_enemy.gd" id="1_6bn8d"]
+[ext_resource type="Texture2D" uid="uid://cswtgkl0f3h70" path="res://assets/tilemap-characters_packed.png" id="2_6bn8d"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6ascj"]
+
+[node name="FloatingEnemy" type="Area2D"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_6bn8d")
+metadata/_custom_type_script = "uid://d21ton4ha5n8m"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_6ascj")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, 1.90735e-06)
+texture = ExtResource("2_6bn8d")
+region_enabled = true
+region_rect = Rect2(192, 0, 24, 24)
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(-1.19209e-07, -1.19209e-07)
+scale = Vector2(1.2, 1.2)

@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3 uid="uid://bq5gxrcicqssd"]
+
+[ext_resource type="Texture2D" uid="uid://bl3ncjelml6kr" path="res://scenes/tile-map/tilemap_packed.png" id="1_43kef"]
+[ext_resource type="Script" uid="uid://d21ton4ha5n8m" path="res://system/classes/hit_box.gd" id="1_jasd5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3tuad"]
+size = Vector2(14, 7)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jasd5"]
+size = Vector2(18, 9)
+
+[node name="Spike" type="StaticBody2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 5.5)
+shape = SubResource("RectangleShape2D_3tuad")
+
+[node name="HitBox" type="Area2D" parent="."]
+position = Vector2(0, 9)
+collision_mask = 0
+script = ExtResource("1_jasd5")
+metadata/_custom_type_script = "uid://d21ton4ha5n8m"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
+position = Vector2(0, -4.5)
+shape = SubResource("RectangleShape2D_jasd5")
+debug_color = Color(0.9148, 0.290071, 0, 0.42)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_43kef")
+region_enabled = true
+region_rect = Rect2(144, 54, 18, 18)

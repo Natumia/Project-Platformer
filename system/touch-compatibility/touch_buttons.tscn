@@ -1,0 +1,32 @@
+[gd_scene load_steps=4 format=3 uid="uid://csucahqmorxna"]
+
+[ext_resource type="Texture2D" uid="uid://b8lt3wcetjaid" path="res://system/touch-compatibility/button_circle.png" id="1_qxbmf"]
+[ext_resource type="Texture2D" uid="uid://cro76gi6gwmjs" path="res://system/touch-compatibility/dpad_element_east.png" id="2_5cd0a"]
+[ext_resource type="Texture2D" uid="uid://c3qrklooawcf5" path="res://system/touch-compatibility/dpad_element_west.png" id="3_d4ruh"]
+
+[node name="TouchButtons" type="CanvasLayer"]
+layer = 2
+
+[node name="TouchScreenButton" type="TouchScreenButton" parent="."]
+modulate = Color(1, 1, 1, 0.784314)
+position = Vector2(256, 104)
+scale = Vector2(0.75, 0.75)
+texture_normal = ExtResource("1_qxbmf")
+action = "game_jump"
+visibility_mode = 1
+
+[node name="TouchScreenButton2" type="TouchScreenButton" parent="."]
+modulate = Color(1, 1, 1, 0.784314)
+position = Vector2(16, 112)
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("2_5cd0a")
+action = "game_left"
+visibility_mode = 1
+
+[node name="TouchScreenButton3" type="TouchScreenButton" parent="."]
+modulate = Color(1, 1, 1, 0.784314)
+position = Vector2(64, 112)
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("3_d4ruh")
+action = "game_right"
+visibility_mode = 1

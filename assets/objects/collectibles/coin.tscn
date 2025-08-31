@@ -1,0 +1,88 @@
+[gd_scene load_steps=11 format=3 uid="uid://imxf341qm6g5"]
+
+[ext_resource type="Script" uid="uid://d5bslsaa1efp" path="res://assets/objects/collectibles/collectible.gd" id="1_jxukj"]
+[ext_resource type="Texture2D" uid="uid://bl3ncjelml6kr" path="res://scenes/tile-map/tilemap_packed.png" id="2_3j7nu"]
+[ext_resource type="Script" uid="uid://ca7voo6ig3jpa" path="res://system/components/destructible.gd" id="3_3j7nu"]
+[ext_resource type="Script" path="res://system/components/score.gd" id="4_b15p2"]
+[ext_resource type="Script" uid="uid://dwrsoo55knv8x" path="res://system/classes/sound_player.gd" id="5_c7gvl"]
+[ext_resource type="AudioStream" uid="uid://51kb0lts2pc3" path="res://assets/objects/collectibles/Coin.wav" id="6_c7gvl"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_b15p2"]
+radius = 6.0
+
+[sub_resource type="Animation" id="Animation_jxukj"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_t487a"]
+resource_name = "flip"
+length = 0.4
+loop_mode = 1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3j7nu"]
+_data = {
+&"RESET": SubResource("Animation_jxukj"),
+&"flip": SubResource("Animation_t487a")
+}
+
+[node name="Coin" type="Area2D"]
+collision_mask = 0
+script = ExtResource("1_jxukj")
+metadata/_custom_type_script = "uid://d5bslsaa1efp"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_b15p2")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_3j7nu")
+}
+autoplay = "flip"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_3j7nu")
+hframes = 2
+region_enabled = true
+region_rect = Rect2(198, 126, 36, 18)
+
+[node name="Destructible" type="Node" parent="." node_paths=PackedStringArray("parent_node")]
+script = ExtResource("3_3j7nu")
+parent_node = NodePath("..")
+metadata/_custom_type_script = "uid://ca7voo6ig3jpa"
+
+[node name="Score" type="Node" parent="."]
+script = ExtResource("4_b15p2")
+score_gained = 100.0
+
+[node name="SoundPlayer" type="Node" parent="."]
+script = ExtResource("5_c7gvl")
+loaded_sounds = Array[AudioStream]([ExtResource("6_c7gvl")])
+volume = 0.1
+metadata/_custom_type_script = "uid://dwrsoo55knv8x"
+
+[connection signal="collecting" from="." to="Score" method="gain_score"]
+[connection signal="collecting" from="." to="SoundPlayer" method="play_sound" binds= [0]]
