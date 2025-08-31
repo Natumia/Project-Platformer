@@ -29,11 +29,12 @@ func _physics_process(_delta: float) -> void:
 	
 	var input_vector = Input.get_vector("game_left", "game_right", "game_down", "game_up")
 	if input_vector != Vector2.ZERO:
-		animation_player.play("run")
 		velocity.x = lerp(velocity.x, input_vector.x * MAX_SPEED, 0.1)
+		if abs(velocity.x) > 0.0:
+			animation_player.play("run")
 	else:
-		animation_player.play("idle")
 		velocity.x = lerp(velocity.x, 0.0, 0.2)
+		animation_player.play("idle")
 	
 	if abs(velocity.x) >= MAX_SPEED * 0.8 and is_on_floor():
 		cpu_particles_2d.emitting = true

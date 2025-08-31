@@ -34,7 +34,7 @@ func editor_build() -> void:
 	editor_set_collision(death_area)
 	
 	finish_flag = FINISH_FLAG.instantiate()
-	editor_spawn_node(finish_flag, "Checkpoint")
+	editor_spawn_node(finish_flag, "FinishFlag")
 	editor_set_collision(finish_flag)
 	
 	checkpoint = CHECKPOINT.instantiate()
